@@ -76,12 +76,12 @@ const BIO_QUESTIONS: BankQuestion[] = [
     'Alex Gallimore',
     ['Alexander Gayle', 'Alex Campbell', 'Alexis Gordon']),
   textQ('bio-3', 'bio', 'Where does the stage name “A-Game” come from?',
-    'His constant use of the slang “a-game”',
-    ['A football team he played for', 'A nickname from his teachers', 'A video game he loved']),
-  textQ('bio-4', 'bio', 'Which band was he lead singer of before going solo?',
+    'Alexx A-Game’s constant use of the slang “a-game”',
+    ['A football team Alexx A-Game played for', 'A nickname from Alexx A-Game’s teachers', 'A video game Alexx A-Game loved']),
+  textQ('bio-4', 'bio', 'Which band was Alexx A-Game lead singer of before going solo?',
     'Di Blueprint',
     ['Raging Fyah', 'Morgan Heritage', 'Third World']),
-  textQ('bio-5', 'bio', 'Which performing arts school did he attend?',
+  textQ('bio-5', 'bio', 'Which performing arts school did Alexx A-Game attend?',
     'Edna Manley School of Performing Arts',
     ['Alpha Institute', 'Vere Technical High School', 'Campion College']),
 ];
@@ -89,7 +89,7 @@ const BIO_QUESTIONS: BankQuestion[] = [
 // ── Discography details ──────────────────────────────────────────────────────
 
 const DISCOGRAPHY_QUESTIONS: BankQuestion[] = [
-  textQ('di-1', 'discography', 'Who produced his 2014 single “A-Game Everyday”?',
+  textQ('di-1', 'discography', 'Who produced Alexx A-Game’s 2014 single “A-Game Everyday”?',
     'Vern Hill',
     ['Dave Kelly', 'Stephen McGregor', 'Sly & Robbie']),
   textQ('di-2', 'discography', 'Which Manchester label released the “Braver” 7-inch in 2017?',
@@ -101,7 +101,7 @@ const DISCOGRAPHY_QUESTIONS: BankQuestion[] = [
   textQ('di-4', 'discography', '“We Goin Hard” appeared on which riddim?',
     'Kingston 8 Riddim',
     ['Drop Leaf Riddim', 'Stalag Riddim', 'Real Rock Riddim']),
-  textQ('di-5', 'discography', 'Who is featured with him on “Chuck It”?',
+  textQ('di-5', 'discography', 'Who is featured with Alexx A-Game on “Chuck It”?',
     'Ding Dong',
     ['Popcaan', 'Masicka', 'Skillibeng']),
 ];
@@ -109,7 +109,7 @@ const DISCOGRAPHY_QUESTIONS: BankQuestion[] = [
 // ── Third-party media appearances ────────────────────────────────────────────
 
 const MEDIA_QUESTIONS: BankQuestion[] = [
-  textQ('me-1', 'media', 'Which music legend did he play in Bob Marley: One Love?',
+  textQ('me-1', 'media', 'Which music legend did Alexx A-Game play in Bob Marley: One Love?',
     'Peter Tosh',
     ['Bunny Wailer', 'Jacob Miller', 'Lee “Scratch” Perry']),
   textQ('me-2', 'media', 'Which studio made Bob Marley: One Love?',
@@ -118,13 +118,13 @@ const MEDIA_QUESTIONS: BankQuestion[] = [
   textQ('me-3', 'media', 'In what year did Bob Marley: One Love reach theaters?',
     '2024',
     ['2022', '2023', '2025']),
-  textQ('me-4', 'media', 'Which artist invited him on the Capture Land Jamaica Tour?',
+  textQ('me-4', 'media', 'Which artist invited Alexx A-Game on the Capture Land Jamaica Tour?',
     'Chronixx',
     ['Protoje', 'Koffee', 'Kabaka Pyramid']),
-  textQ('me-5', 'media', 'Which BBC Radio 1 presenter interviewed him?',
+  textQ('me-5', 'media', 'Which BBC Radio 1 presenter interviewed Alexx A-Game?',
     'Huw Stephens',
     ['Greg James', 'Annie Mac', 'Nick Grimshaw']),
-  textQ('me-6', 'media', 'Who joined him for his BBC 1Xtra freestyle in Jamaica?',
+  textQ('me-6', 'media', 'Who joined Alexx A-Game for the BBC 1Xtra freestyle in Jamaica?',
     'Seani B',
     ['Tim Westwood', 'DJ Target', 'Charlie Sloth']),
 ];
