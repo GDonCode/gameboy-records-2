@@ -23,7 +23,10 @@ or a **Hostinger VPS**. Shared hosting that only serves static files can't run i
    Code e.g. `PLAYAZ10`, *Percentage discount*, amount `10`, **Usage limit per user = 1**, and an expiry date when the drop ends.
    Put the code in `WOOCOMMERCE_WELCOME_COUPON`. Checkout adds it to a member's first order only. The site promises this
    offer on the Home page, the shop page, the sign-up popup and the account page, so create the coupon before opening the shop.
-4. Fill in every variable from `.env.example`.
+4. **Email (Resend):** create an account at resend.com → Domains → add `gbrecords.org` and add the DNS records it shows
+   (at your domain registrar) until it says *Verified* → API Keys → create one with *Sending access*. Put it in `RESEND_API_KEY`
+   and set `EMAIL_FROM` to an address on that domain (e.g. `noreply@gbrecords.org`). Account codes and support requests fail until this works.
+5. Fill in every variable from `.env.example`.
 
 Until `WOOCOMMERCE_URL` is set the shop shows the in-house catalogue (`lib/products.ts`); until the REST
 keys are set, Checkout tells members it's being connected and keeps their cart.

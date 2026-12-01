@@ -1,27 +1,48 @@
 // lib/mailer.ts
-// Server-only. Sends account emails through the same Gmail account the contact form uses
-// (EMAIL_USER / EMAIL_PASS, where EMAIL_PASS is a Google app password).
+// Server-only. Sends account and support emails through Resend (https://resend.com) over its HTTPS API.
+//   RESEND_API_KEY  API key from the Resend dashboard (starts with re_)
+//   EMAIL_FROM      sender address on a domain verified in Resend, e.g. noreply@gbrecords.org
+//   SUPPORT_EMAIL   inbox that receives support requests (defaults to the public contact address)
 
-import nodemailer from 'nodemailer';
 import { escapeHtml } from '@/lib/support';
+import { CONTACT_EMAIL } from '@/lib/site';
 
-let transporter: nodemailer.Transporter | null = null;
+interface Mail {
+  from: string; // display name, e.g. "Gameboy Records"; the address comes from EMAIL_FROM
+  to: string;
+  subject: string;
+  text: string;
+  html: string;
+  replyTo?: string | { name: string; address: string };
+}
 
-function getTransporter(): nodemailer.Transporter {
-  if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
-    throw new Error('EMAIL_USER and EMAIL_PASS must be set to send email.');
-  }
-  transporter ??= nodemailer.createTransport({
-    service: 'gmail',
-    auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS },
+/** `"Name" <address>` with the address taken from EMAIL_FROM. EMAIL_FROM may itself be `Name <address>`. */
+function sender(name: string): string {
+  const raw = process.env.EMAIL_FROM?.trim();
+  if (!raw) throw new Error('EMAIL_FROM must be set to send email.');
+  const address = raw.match(/<([^>]+)>/)?.[1] ?? raw;
+  return `${name.replace(/["<>]/g, '')} <${address}>`;
+}
+
+async function sendMail(mail: Mail): Promise<void> {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) throw new Error('RESEND_API_KEY must be set to send email.');
+  const replyTo = typeof mail.replyTo === 'string' ? mail.replyTo : mail.replyTo ? `${mail.replyTo.name.replace(/["<>]/g, '')} <${mail.replyTo.address}>` : undefined;
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ from: sender(mail.from), to: [mail.to], subject: mail.subject, text: mail.text, html: mail.html, ...(replyTo ? { reply_to: replyTo } : {}) }),
   });
-  return transporter;
+  if (!res.ok) {
+    const detail = await res.text().catch(() => '');
+    throw new Error(`Resend responded ${res.status}: ${detail.slice(0, 300)}`);
+  }
 }
 
 export async function sendEmailChangeCode(to: string, code: string, displayName: string): Promise<void> {
   const name = displayName.replace(/[<>&"]/g, '');
-  await getTransporter().sendMail({
-    from: `"Gameboy Records" <${process.env.EMAIL_USER}>`,
+  await sendMail({
+    from: 'Gameboy Records',
     to,
     subject: `${code} is your Gameboy Records verification code`,
     text: [
@@ -44,8 +65,8 @@ export async function sendEmailChangeCode(to: string, code: string, displayName:
 
 export async function sendSetPasswordCode(to: string, code: string, displayName: string): Promise<void> {
   const name = displayName.replace(/[<>&"]/g, '');
-  await getTransporter().sendMail({
-    from: `"Gameboy Records" <${process.env.EMAIL_USER}>`,
+  await sendMail({
+    from: 'Gameboy Records',
     to,
     subject: `${code} is your Gameboy Records verification code`,
     text: [
@@ -72,8 +93,8 @@ export async function sendPasswordChangedNotice(to: string, displayName: string,
   const what = kind === 'set' ? 'A password was added to' : 'The password was changed on';
   const line = `${what} your Gameboy Records account, and you were signed out on your other devices.`;
   const help = 'If this wasn’t you, reply to this email right away so we can secure your account.';
-  await getTransporter().sendMail({
-    from: `"Gameboy Records" <${process.env.EMAIL_USER}>`,
+  await sendMail({
+    from: 'Gameboy Records',
     to,
     subject: kind === 'set' ? 'A password was added to your account' : 'Your password was changed',
     text: [`Hi ${name},`, '', line, '', help].join('\n'),
@@ -89,7 +110,7 @@ export async function sendPasswordChangedNotice(to: string, displayName: string,
 
 // ── SUPPORT ──────────────────────────────────────────────────────────────────
 // Where support requests are delivered. Set SUPPORT_EMAIL to use a different inbox.
-const SUPPORT_INBOX = () => process.env.SUPPORT_EMAIL || 'info@gameboyrecords.com';
+const SUPPORT_INBOX = () => process.env.SUPPORT_EMAIL || CONTACT_EMAIL;
 
 interface SupportMailRequest {
   reference: string;
@@ -120,8 +141,8 @@ export async function sendSupportRequestToStaff(req: SupportMailRequest, member:
     ['Points', member.points.toLocaleString('en-US')],
     ['Account id', member.id],
   ];
-  await getTransporter().sendMail({
-    from: `"Gameboy Records Support" <${process.env.EMAIL_USER}>`,
+  await sendMail({
+    from: 'Gameboy Records Support',
     to: SUPPORT_INBOX(),
     replyTo: { name: member.name, address: member.email },
     subject: `[${req.reference}] ${req.subject}`,
@@ -140,8 +161,8 @@ export async function sendSupportRequestToStaff(req: SupportMailRequest, member:
 
 /** To the member, so they have the reference and a copy of what they sent. */
 export async function sendSupportConfirmation(req: SupportMailRequest, member: SupportMailMember): Promise<void> {
-  await getTransporter().sendMail({
-    from: `"Gameboy Records Support" <${process.env.EMAIL_USER}>`,
+  await sendMail({
+    from: 'Gameboy Records Support',
     to: member.email,
     replyTo: SUPPORT_INBOX(),
     subject: `We got your message [${req.reference}]`,
