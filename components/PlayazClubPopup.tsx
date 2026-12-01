@@ -1,7 +1,7 @@
 // components/PlayazClubPopup.tsx
 // "Join the Playaz Club": a one-time invitation for signed-out visitors to create an account.
 // It opens after the visitor has spent a little time on the site (20 seconds, or half a page of scrolling),
-// never on account, cart or unlock pages, and not again for 30 days once dismissed or completed.
+// never on account or cart pages, and not again for 30 days once dismissed or completed.
 // Creating an account uses the same API as the account page and signs the new member straight in.
 'use client';
 
@@ -12,12 +12,12 @@ import Icon from '@/components/icons';
 import Button from '@/components/ui/Button';
 import { validateDisplayName, validateEmail, validateNewPassword } from '@/lib/account-validation';
 import { CLUB_NAME, POINTS_NAME } from '@/lib/site';
-import { SIGNUP_BONUS_POINTS } from '@/lib/club';
+import { SIGNUP_BONUS_POINTS, WELCOME_DISCOUNT_PERCENT } from '@/lib/club';
 
 const STORAGE_KEY = 'gbr_playaz_invite';
 const SNOOZE_DAYS = 30;
 const DELAY_MS = 20_000;
-const EXCLUDED = /^\/(account|cart|unlock|karaoke)(\/|$)/;
+const EXCLUDED = /^\/(account|cart|karaoke|privacy|terms|shipping-returns)(\/|$)/;
 
 function snoozed(): boolean {
   try {
@@ -68,7 +68,10 @@ export default function PlayazClubPopup() {
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
+    if (open && !dialog.open) {
+      dialog.showModal();
+      dialog.focus(); // start on the dialog itself, not the close button
+    }
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
@@ -87,50 +90,53 @@ export default function PlayazClubPopup() {
         if (e.target === dialogRef.current) dismiss(); // click on the backdrop
       }}
       aria-labelledby="playaz-title"
-      className="m-auto w-[calc(100%-32px)] max-w-[880px] p-0 bg-transparent text-paper backdrop:bg-ink/80 backdrop:backdrop-blur-sm open:animate-fade-up"
+      tabIndex={-1}
+      className="outline-none m-auto w-[calc(100%-32px)] max-w-[460px] max-h-[calc(100dvh-32px)] overflow-y-auto p-0 bg-transparent text-paper backdrop:bg-ink/80 backdrop:backdrop-blur-sm open:animate-fade-up"
     >
-      <div className="grid md:grid-cols-[1fr_1.1fr] paper-ink border-[3px] border-paper shadow-[8px_8px_0_var(--color-gold)]">
-        <div className="relative hidden md:block min-h-[520px] bg-ink-2">
-          {/* This is a placeholder image */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/placeholder.jpg" alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-80" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" aria-hidden="true" />
-          <p className="absolute left-8 bottom-8 right-8 m-0 eyebrow text-gold-light">Members only</p>
-        </div>
-        <div className="relative p-6 sm:p-10">
-          <button
-            type="button"
-            onClick={dismiss}
-            aria-label="Close"
-            className="zoom-content absolute top-3 right-3 inline-flex items-center justify-center w-11 h-11 text-mist hover:text-paper cursor-pointer"
-          >
-            <span>
-              <Icon name="xmark" className="w-5 h-5" />
-            </span>
-          </button>
-          <p className="eyebrow text-gold-light m-0">By invitation</p>
-          <h2 id="playaz-title" className="display text-[2rem] sm:text-[2.5rem] mt-4 mb-4">
-            Join the {CLUB_NAME}
+      <div className="paper-ink relative border border-paper/15 px-6 py-10 text-center shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85),inset_0_0_36px_rgba(0,0,0,0.55)] sm:px-10">
+        <button
+          type="button"
+          onClick={dismiss}
+          aria-label="Close"
+          className="zoom-content absolute top-2 right-2 inline-flex items-center justify-center w-11 h-11 text-mist hover:text-paper cursor-pointer"
+        >
+          <span>
+            <Icon name="xmark" className="w-5 h-5" />
+          </span>
+        </button>
+
+        <p className="eyebrow m-0 mb-3 text-gold">{CLUB_NAME}</p>
+        <div className="ghost-title ghost-title--dark">
+          <span className="ghost-title__ghost" aria-hidden="true">
+            Club
+          </span>
+          <h2 id="playaz-title" className="relative m-0 display text-[2.6rem] sm:text-[3.25rem] text-gold [text-shadow:3px_3px_0_var(--color-green-deep)]">
+            {WELCOME_DISCOUNT_PERCENT}% off
           </h2>
-          <p className="m-0 text-mist leading-relaxed">
-            Early access to every drop, first call on show tickets, and {POINTS_NAME} on everything you do here.
-            Start with {SIGNUP_BONUS_POINTS} on us.
-          </p>
-          <JoinForm
-            onJoined={() => {
-              snooze();
-              setOpen(false);
-              router.push('/account');
-              router.refresh();
-            }}
-          />
-          <p className="mt-5 mb-0 text-[0.85rem] text-mist">
-            Already a member?{' '}
-            <a href="/account/login" onClick={snooze} className="text-paper underline underline-offset-4">
-              Sign in
-            </a>
-          </p>
         </div>
+        <p className="m-0 mt-3 text-[1.05rem] font-semibold text-paper">your first merch drop</p>
+        <p className="m-0 mt-2 text-[0.95rem] leading-relaxed text-mist">Join free. First call on tickets, and {SIGNUP_BONUS_POINTS} {POINTS_NAME} to start.</p>
+
+        <JoinForm
+          onJoined={() => {
+            snooze();
+            setOpen(false);
+            router.push('/account');
+            router.refresh();
+          }}
+        />
+        <p className="mt-5 mb-0 text-[0.85rem] text-mist">
+          Already a member?{' '}
+          <a href="/account/login" onClick={snooze} className="text-paper underline underline-offset-4">
+            Sign in
+          </a>
+        </p>
+        <p className="mt-3 mb-0 text-[0.72rem] leading-relaxed text-mist/80">
+          By joining you agree to our{' '}
+          <a href="/terms" className="underline underline-offset-2 hover:text-paper">Terms</a> and{' '}
+          <a href="/privacy" className="underline underline-offset-2 hover:text-paper">Privacy Policy</a>.
+          The {WELCOME_DISCOUNT_PERCENT}% applies to your first order in the first drop.
+        </p>
       </div>
     </dialog>
   );
@@ -181,7 +187,7 @@ function JoinForm({ onJoined }: { onJoined: () => void }) {
   }
 
   return (
-    <form onSubmit={submit} className="mt-8 grid gap-3" noValidate>
+    <form onSubmit={submit} className="mt-7 grid gap-3 text-left" noValidate>
       <label className="grid gap-1.5">
         <span className="eyebrow text-mist">Name</span>
         <input className="field" name="name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} required maxLength={50} />
@@ -210,8 +216,8 @@ function JoinForm({ onJoined }: { onJoined: () => void }) {
       <p role="alert" className="m-0 min-h-[1.25em] text-[0.85rem] text-danger-light">
         {error ?? ''}
       </p>
-      <Button type="submit" variant="primary" size="lg" disabled={busy} className="w-full">
-        {busy ? 'Creating your membership' : 'Become a member'}
+      <Button type="submit" variant="green" size="lg" disabled={busy} className="w-full">
+        {busy ? 'Creating your account' : `Join and get ${WELCOME_DISCOUNT_PERCENT}% off`}
       </Button>
     </form>
   );

@@ -6,12 +6,17 @@ import JsonLd from '@/components/JsonLd';
 import { upcomingShows } from '@/lib/shows';
 import { ARTIST, OG_IMAGE, SITE_URL } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Shows',
-  description: `Live dates for ${ARTIST}. Tickets, venues and first access for Playaz Club members.`,
-  alternates: { canonical: '/shows' },
-  openGraph: { url: '/shows', title: `Shows | ${ARTIST}`, images: [OG_IMAGE] },
-};
+export function generateMetadata(): Metadata {
+  const booked = upcomingShows().length > 0;
+  return {
+    title: 'Shows',
+    description: booked
+      ? `Live dates for ${ARTIST}. Tickets, venues and first access for Playaz Club members.`
+      : `No shows are booked right now. Join the list to hear first when ${ARTIST} announces the next one.`,
+    alternates: { canonical: '/shows' },
+    openGraph: { url: '/shows', title: `Shows | ${ARTIST}`, images: [OG_IMAGE] },
+  };
+}
 
 // Past shows drop off on their own.
 export const revalidate = 3600;

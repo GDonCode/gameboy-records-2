@@ -71,6 +71,15 @@ export async function POST() {
       }
     : undefined;
 
+  // Welcome offer: the WooCommerce coupon named in WOOCOMMERCE_WELCOME_COUPON (10% off) goes on a member's first order.
+  // Remove the variable when the first drop is over. Woo enforces the one-use-per-customer limit set on the coupon.
+  const welcomeCoupon = process.env.WOOCOMMERCE_WELCOME_COUPON?.trim();
+  let isFirstOrder = false;
+  if (welcomeCoupon) {
+    const { count } = await supabaseAdmin.from('orders').select('id', { count: 'exact', head: true }).eq('user_id', userId);
+    isFirstOrder = (count ?? 0) === 0;
+  }
+
   try {
     const order = await createOrder({
       status: 'pending',
@@ -79,6 +88,7 @@ export async function POST() {
       billing: { first_name: first ?? '', last_name: rest.join(' '), email: user.email, ...(shipping ? { ...shipping, email: user.email } : {}) },
       ...(shipping ? { shipping } : {}),
       line_items: lineItems,
+      ...(welcomeCoupon && isFirstOrder ? { coupon_lines: [{ code: welcomeCoupon }] } : {}),
       meta_data: [{ key: '_gbr_user_id', value: userId }],
     });
     return NextResponse.json({ url: order.payment_url, orderId: order.id });

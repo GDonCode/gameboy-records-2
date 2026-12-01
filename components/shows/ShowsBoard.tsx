@@ -1,7 +1,6 @@
 // components/shows/ShowsBoard.tsx
-// The Shows page body, in the original Shows design: neon title, game-icon background, the three
-// date / venue / tickets badges and the "Get notified" sign-up. When dates are added in lib/shows.ts
-// they replace the TBA badges, one row per show.
+// The Shows page body: title, game-icon background, one row per show (or a "no shows booked" note) and the
+// "Notify me" sign-up. Dates come from lib/shows.ts.
 'use client';
 
 import { useRef, useState } from 'react';
@@ -12,26 +11,6 @@ import type { Show } from '@/lib/shows';
 
 const SEMI = "'Poppins_semibold', 'Poppins', sans-serif";
 const BODY = "'Poppins', sans-serif";
-
-const ICON_CALENDAR =
-  'M224 64C241.7 64 256 78.3 256 96L256 128L384 128L384 96C384 78.3 398.3 64 416 64C433.7 64 448 78.3 448 96L448 128L480 128C515.3 128 544 156.7 544 192L544 480C544 515.3 515.3 544 480 544L160 544C124.7 544 96 515.3 96 480L96 192C96 156.7 124.7 128 160 128L192 128L192 96C192 78.3 206.3 64 224 64zM160 304L160 336C160 344.8 167.2 352 176 352L208 352C216.8 352 224 344.8 224 336L224 304C224 295.2 216.8 288 208 288L176 288C167.2 288 160 295.2 160 304z';
-const ICON_PIN =
-  'M172.3 501.7C27 291 0 269.4 0 192 0 86 86 0 192 0S384 86 384 192c0 77.4-27 99-172.3 309.7-9.5 13.8-29.9 13.8-39.4 0zM192 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128z';
-const ICON_TICKET =
-  'M64 200C64 168.9 89.1 143.9 120 144L520 144C550.9 144 576 169.1 576 200L576 232C558.3 232 544 246.3 544 264C544 281.7 558.3 296 576 296L576 360C558.3 360 544 374.3 544 392C544 409.7 558.3 424 576 424L576 456C576 486.9 550.9 512 520 512L120 512C89.1 512 64 486.9 64 456L64 424C81.7 424 96 409.7 96 392C96 374.3 81.7 360 64 360L64 296C81.7 296 96 281.7 96 264C96 246.3 81.7 232 64 232L64 200z';
-
-function Badge({ viewBox, d, label, size = 'w-7 h-7', color = '#E2BA0A' }: { viewBox: string; d: string; label: string; size?: string; color?: string }) {
-  return (
-    <div className="flex flex-col items-center gap-3">
-      <span className="shows-placeholder-icon" aria-hidden="true">
-        <svg viewBox={viewBox} className={size} fill="#fff">
-          <path d={d} />
-        </svg>
-      </span>
-      <span style={{ fontFamily: SEMI, fontSize: '0.85em', letterSpacing: '0.14em', color }}>{label}</span>
-    </div>
-  );
-}
 
 function showLabel(status: Show['status']) {
   return status === 'sold-out' ? 'SOLD OUT' : status === 'announced' ? 'ON SALE SOON' : status === 'members-presale' ? 'MEMBERS PRESALE' : 'TICKETS';
@@ -236,17 +215,15 @@ export default function ShowsBoard({ shows, layout = 'page' }: { shows: Show[]; 
             )}
           </>
         ) : (
-          <div className="flex flex-wrap items-center justify-center gap-10 mt-10">
-            <Badge viewBox="0 0 640 640" d={ICON_CALENDAR} label="DATE — TBA" color={rail ? '#05652E' : undefined} />
-            <Badge viewBox="0 0 384 512" d={ICON_PIN} label="VENUE — TBA" size="w-6 h-6" color={rail ? '#05652E' : undefined} />
-            <Badge viewBox="0 0 640 640" d={ICON_TICKET} label="TICKETS — TBA" color={rail ? '#05652E' : undefined} />
-          </div>
+          <p className="mt-6 max-w-[560px]" style={{ fontFamily: BODY, fontSize: '1.1em', color: rail ? '#0B0A07' : '#e8f5ec', lineHeight: 1.6, opacity: 0.8 }}>
+            No shows are booked right now.
+          </p>
         )}
 
         {/* Email capture */}
         <div className="w-full max-w-[480px] mt-14">
           <p className="mt-0 mb-5" style={{ fontFamily: BODY, fontSize: '1.05em', color: rail ? '#0B0A07' : '#e8f5ec', opacity: 0.85, lineHeight: 1.6 }}>
-            {shows.length > 0 ? 'Be the first to know when we announce a show near you.' : 'Tour dates are being booked. Be the first to know when we announce a show near you.'}
+            {shows.length > 0 ? 'Be the first to know when we announce a show near you.' : 'Join the list and you’ll be the first to know when the next show is announced.'}
           </p>
           <form onSubmit={handleNotify} className="flex flex-col sm:flex-row gap-2">
             <label htmlFor="shows-email" className="sr-only">

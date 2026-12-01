@@ -1,6 +1,8 @@
 // components/account/HomeTab.tsx
 import { Check, Disc3, Gift, Lock, Shirt, Sticker, Tag, Ticket, Truck, type LucideIcon } from 'lucide-react';
 import { REWARD_TIERS, getRewardProgress, type RewardTier } from '@/lib/rewards';
+import { SHOP_OPEN } from '@/lib/site';
+import { WELCOME_DISCOUNT_PERCENT } from '@/lib/club';
 import { Panel, TabHeading } from './Panel';
 import ClaimButton from './ClaimButton';
 import QuestsPanel from './QuestsPanel';
@@ -162,6 +164,16 @@ export default function HomeTab({
           ))}
         </dl>
       </Panel>
+
+      {/* Welcome offer */}
+      {!SHOP_OPEN && (
+      <div className="flex items-center gap-3 rounded-none border border-[#067F3A] bg-[#067F3A]/10 px-4 py-3" role="status">
+        <Gift className="w-5 h-5 shrink-0 text-[#05652E]" />
+        <span className="text-[0.9em] text-[#0B0A07]" style={BODY}>
+          {WELCOME_DISCOUNT_PERCENT}% off your first order in the first merch drop is reserved for you. It&apos;s applied at checkout, no code needed.
+        </span>
+      </div>
+      )}
 
       {/* Reward pass */}
       <Panel className="flex flex-col gap-8">

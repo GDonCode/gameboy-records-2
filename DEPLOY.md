@@ -19,7 +19,11 @@ or a **Hostinger VPS**. Shared hosting that only serves static files can't run i
    - WooCommerce → Settings → Advanced → Webhooks → **Add webhook**:
      Status *Active*, Topic *Order updated*, Delivery URL `https://<your-domain>/api/webhooks/woocommerce`,
      Secret = a long random string, also set as `WOOCOMMERCE_WEBHOOK_SECRET`.
-3. Fill in every variable from `.env.example`.
+3. **Welcome offer (10% off the first merch drop):** WooCommerce → Marketing → Coupons → Add coupon.
+   Code e.g. `PLAYAZ10`, *Percentage discount*, amount `10`, **Usage limit per user = 1**, and an expiry date when the drop ends.
+   Put the code in `WOOCOMMERCE_WELCOME_COUPON`. Checkout adds it to a member's first order only. The site promises this
+   offer on the Home page, the shop page, the sign-up popup and the account page, so create the coupon before opening the shop.
+4. Fill in every variable from `.env.example`.
 
 Until `WOOCOMMERCE_URL` is set the shop shows the in-house catalogue (`lib/products.ts`); until the REST
 keys are set, Checkout tells members it's being connected and keeps their cart.

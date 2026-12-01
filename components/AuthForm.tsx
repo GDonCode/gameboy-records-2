@@ -673,6 +673,10 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: Mod
                   <span className="acct-btn-label">{isRegistering ? 'JOINING…' : 'JOIN THE CLUB'}</span>
                 </button>
 
+                <p className="m-0 text-center text-[0.72rem] leading-relaxed text-[#0B0A07]/65">
+                  By joining you agree to our <a href="/terms" className="underline">Terms</a> and <a href="/privacy" className="underline">Privacy Policy</a>.
+                </p>
+
                 <div className="acct-divider">or</div>
                 <div ref={googleRegisterBtnRef} className="acct-google" />
               </form>

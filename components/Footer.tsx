@@ -16,6 +16,12 @@ const SOCIALS: { href: string; label: string; icon: IconName }[] = [
   { href: SOCIAL.appleMusic, label: 'Apple Music', icon: 'brand-applemusic' },
 ];
 
+const LEGAL_LINKS = [
+  { href: '/privacy', label: 'Privacy' },
+  { href: '/terms', label: 'Terms' },
+  { href: '/shipping-returns', label: 'Shipping & returns' },
+];
+
 const LINKS = [
   { href: '/shop', label: 'Shop' },
   { href: '/shows', label: 'Shows' },
@@ -143,6 +149,15 @@ export default function Footer() {
           <p className="m-0 text-[0.8rem] text-mist">
             © {year} {SITE_NAME}. All rights reserved.
           </p>
+          <ul className="list-none p-0 m-0 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.8rem] text-mist md:ml-auto md:mr-6">
+            {LEGAL_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="underline decoration-mist/40 underline-offset-4 hover:text-paper hover:decoration-paper">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
           <ul className="list-none p-0 m-0 flex items-center gap-2">
             {SOCIALS.map((s) => (
               <li key={s.label}>

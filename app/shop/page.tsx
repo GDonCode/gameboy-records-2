@@ -10,12 +10,13 @@ import { getCatalog } from '@/lib/catalog';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import Button from '@/components/ui/Button';
 import { ARTIST, OG_IMAGE, SHOP_OPEN, SITE_URL } from '@/lib/site';
+import { WELCOME_DISCOUNT_PERCENT } from '@/lib/club';
 
 export const metadata: Metadata = {
   title: 'Shop',
   description: SHOP_OPEN
     ? `Limited apparel from ${ARTIST} and Gameboy Records. Tees and hoodies from the Rise Collection, made in small runs. Members earn Club Points on every order.`
-    : `Gameboy Records merch is coming soon. Sign up to get first access when it drops.`,
+    : `Gameboy Records merch is coming soon. Sign up and get ${WELCOME_DISCOUNT_PERCENT}% off the first drop.`,
   alternates: { canonical: '/shop' },
   openGraph: { url: '/shop', title: 'Shop | Gameboy Records', images: [OG_IMAGE] },
 };
@@ -35,9 +36,11 @@ function ComingSoon() {
         <PageTitle tone="dark" ghost="Merch" kicker="Merch" subtitle="Limited runs. Playaz Club members hear first.">
           Coming soon
         </PageTitle>
-        <p className="m-0 max-w-[44ch] text-mist">The shop isn’t open yet. Sign up to get first access when the merch drops.</p>
+        <p className="m-0 max-w-[44ch] text-mist">
+          The shop isn’t open yet. Sign up free and get <strong className="text-gold">{WELCOME_DISCOUNT_PERCENT}% off</strong> your first order in the first drop.
+        </p>
         <div className="flex flex-wrap justify-center gap-3">
-          <Button href="/account/login?mode=register" variant="green" size="lg">Sign up</Button>
+          <Button href="/account/login?mode=register" variant="green" size="lg">Sign up, get {WELCOME_DISCOUNT_PERCENT}% off</Button>
           <Button href="/music" variant="outline" size="lg">Listen now</Button>
         </div>
       </section>

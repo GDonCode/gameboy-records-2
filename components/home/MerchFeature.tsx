@@ -9,6 +9,7 @@ import SectionTitle from '@/components/home/SectionTitle';
 import MerchChains from '@/components/home/MerchChains';
 import { getCatalog } from '@/lib/catalog';
 import { SHOP_OPEN } from '@/lib/site';
+import { WELCOME_DISCOUNT_PERCENT } from '@/lib/club';
 
 export default async function MerchFeature() {
   const { products } = await getCatalog();
@@ -42,11 +43,11 @@ export default async function MerchFeature() {
 
         <div className="relative z-20 mt-12 flex flex-col items-center gap-5 text-center">
           <p className="m-0 max-w-[44ch] text-[0.95rem] md:text-[1.05rem] leading-relaxed">
-            {SHOP_OPEN ? 'The merch is here.' : 'Merch is coming soon.'} Sign up to get first access when it drops.
+            {SHOP_OPEN ? 'The merch is here.' : 'Merch is coming soon.'} Sign up and get {WELCOME_DISCOUNT_PERCENT}% off the first drop.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
             <Button href="/account/login?mode=register" variant="green" size="lg">
-              Sign up
+              {SHOP_OPEN ? 'Sign up' : `Sign up, get ${WELCOME_DISCOUNT_PERCENT}% off`}
               <Icon name="arrow-right" className="w-3.5 h-3.5" />
             </Button>
           </div>

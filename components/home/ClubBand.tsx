@@ -3,8 +3,10 @@
 import Icon from '@/components/icons';
 import Button from '@/components/ui/Button';
 import { CLUB_NAME } from '@/lib/site';
+import { WELCOME_DISCOUNT_PERCENT } from '@/lib/club';
 
 const PERKS = [
+  { icon: 'shirt' as const, text: `${WELCOME_DISCOUNT_PERCENT}% off the first merch drop` },
   { icon: 'ticket' as const, text: 'First access to tickets' },
   { icon: 'star' as const, text: 'Club Points on every order' },
   { icon: 'envelope' as const, text: 'Date alerts in your inbox' },
