@@ -47,6 +47,8 @@ npx pm2 start "npm run start -- -p 3000" --name gameboy-records   # behind Nginx
 
 ## 4. Launch checklist
 
+- [ ] Merch shop: it launches as "coming soon" (`NEXT_PUBLIC_SHOP_OPEN` unset). To open it, set `NEXT_PUBLIC_SHOP_OPEN=true` and **rebuild** (the value is baked in at build time)
+
 - [ ] Make sure no `SITE_PASSWORD` variable is left in hPanel (the password gate has been removed from the code, so the site is public)
 - [ ] `NEXT_PUBLIC_SITE_URL` and `NEXTAUTH_URL` match the live domain
 - [ ] Place a test order end to end: cart → WooCommerce payment page → order shows under My orders → Club Points added

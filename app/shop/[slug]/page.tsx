@@ -2,7 +2,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import PageShell from '@/components/PageShell';
 import JsonLd from '@/components/JsonLd';
 import Icon from '@/components/icons';
@@ -10,11 +10,12 @@ import ProductPurchase from '@/components/shop/ProductPurchase';
 import { getProductBySlug, getRelatedProducts } from '@/lib/catalog';
 import { pointsForOrder } from '@/lib/club';
 import { formatPrice } from '@/lib/products';
-import { POINTS_NAME, SITE_NAME, SITE_URL } from '@/lib/site';
+import { POINTS_NAME, SHOP_OPEN, SITE_NAME, SITE_URL } from '@/lib/site';
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  if (!SHOP_OPEN) return { robots: { index: false } };
   const product = await getProductBySlug((await params).slug);
   if (!product) return { title: 'Not found' };
   const description = product.description.split('\n')[0].slice(0, 160);
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProductPage({ params }: Props) {
+  if (!SHOP_OPEN) redirect('/shop');
   const product = await getProductBySlug((await params).slug);
   if (!product) notFound();
   const related = await getRelatedProducts(product);

@@ -4,6 +4,9 @@
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.gameboyrecords.com').replace(/\/$/, '');
 
+/** The Merch shop. Closed ("coming soon") until NEXT_PUBLIC_SHOP_OPEN=true is set at build time. */
+export const SHOP_OPEN = process.env.NEXT_PUBLIC_SHOP_OPEN === 'true';
+
 export const SITE_NAME = 'Gameboy Records';
 export const ARTIST = 'Alexx A-Game';
 export const FOUNDER = 'Alexx A-Game';

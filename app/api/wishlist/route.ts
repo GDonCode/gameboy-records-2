@@ -1,5 +1,6 @@
 // app/api/wishlist/route.ts
 import { NextResponse } from 'next/server';
+import { shopClosedResponse } from '@/lib/shop-gate';
 import { auth } from '@/auth';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { getCatalog, getProduct } from '@/lib/catalog';
@@ -7,6 +8,8 @@ import { awardPoints } from '@/lib/points';
 import { FIRST_SAVE_POINTS } from '@/lib/quests';
 
 export async function GET() {
+  const closed = shopClosedResponse();
+  if (closed) return closed;
   const session = await auth();
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Not authenticated.' }, { status: 401 });
@@ -43,6 +46,8 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const closed = shopClosedResponse();
+  if (closed) return closed;
   const session = await auth();
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Not authenticated.' }, { status: 401 });
@@ -69,6 +74,8 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  const closed = shopClosedResponse();
+  if (closed) return closed;
   const session = await auth();
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Not authenticated.' }, { status: 401 });

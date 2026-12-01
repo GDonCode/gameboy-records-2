@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from '@/components/icons';
 import Button from '@/components/ui/Button';
-import { MEDIA_BASE } from '@/lib/site';
+import { MEDIA_BASE, SHOP_OPEN } from '@/lib/site';
 
 // A soft shadow under the text so it stays readable over bright frames of the film.
 const TEXT_SHADOW = { textShadow: '0 2px 12px rgba(11,10,7,0.75), 0 1px 3px rgba(11,10,7,0.6)' };
@@ -67,7 +67,7 @@ export default function Hero() {
           </h1>
           <div className="mt-6 flex flex-col sm:flex-row sm:justify-center gap-3 sm:gap-4">
             <Button href="/shop" variant="green" size="lg">
-              Shop the collection
+              {SHOP_OPEN ? 'Shop the collection' : 'Merch coming soon'}
               <Icon name="arrow-right" className="w-3.5 h-3.5" />
             </Button>
             <Button href="/shows" variant="light" size="lg">

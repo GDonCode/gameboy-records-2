@@ -1,5 +1,6 @@
 // app/api/cart/route.ts
 import { NextResponse } from 'next/server';
+import { shopClosedResponse } from '@/lib/shop-gate';
 import { auth } from '@/auth';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { MAX_CART_QUANTITY } from '@/lib/products';
@@ -11,6 +12,8 @@ function validQuantity(value: unknown): number | null {
 }
 
 export async function GET() {
+  const closed = shopClosedResponse();
+  if (closed) return closed;
   const session = await auth();
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Not authenticated.' }, { status: 401 });
@@ -50,6 +53,8 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const closed = shopClosedResponse();
+  if (closed) return closed;
   const session = await auth();
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Not authenticated.' }, { status: 401 });
@@ -114,6 +119,8 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
+  const closed = shopClosedResponse();
+  if (closed) return closed;
   const session = await auth();
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Not authenticated.' }, { status: 401 });
@@ -202,6 +209,8 @@ async function changeSize(userId: string, id: string, size: unknown) {
 }
 
 export async function DELETE(request: Request) {
+  const closed = shopClosedResponse();
+  if (closed) return closed;
   const session = await auth();
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Not authenticated.' }, { status: 401 });

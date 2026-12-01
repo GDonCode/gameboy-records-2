@@ -5,6 +5,7 @@
 // (app/api/webhooks/woocommerce), so an abandoned payment never loses the cart.
 
 import { NextResponse } from 'next/server';
+import { shopClosedResponse } from '@/lib/shop-gate';
 import { auth } from '@/auth';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { getCatalog } from '@/lib/catalog';
@@ -12,6 +13,8 @@ import { getAddresses } from '@/lib/addresses';
 import { createOrder, wooHasKeys, type WooLineItemInput } from '@/lib/woocommerce';
 
 export async function POST() {
+  const closed = shopClosedResponse();
+  if (closed) return closed;
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId || (session.user as { role?: string }).role !== 'user') {

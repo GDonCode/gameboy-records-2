@@ -8,6 +8,7 @@ import FaIcon, { type IconName } from '@/components/icons';
 import UserIcon from '@/components/icons/UserIcon';
 import UserAddIcon from '@/components/icons/UserAddIcon';
 import { useCartCount } from '@/lib/cart-sync';
+import { SHOP_OPEN } from '@/lib/site';
 import { LOGO_URL, NAV, PAPER_LOGO_URL, SITE_NAME, VIBES_NAV } from '@/lib/site';
 
 // ── Tokens ────────────────────────────────────────────────────────────────────
@@ -133,7 +134,7 @@ export default function Header() {
   const onHome = pathname === '/';
   const { data: session } = useSession();
   // Live cart total: updates instantly from the shop/cart pages, no refresh needed.
-  const liveCartCount = useCartCount(session?.user?.id);
+  const liveCartCount = useCartCount(SHOP_OPEN ? session?.user?.id : undefined);
   const cartCount = session ? liveCartCount : 0;
   const cartLabel = cartCount > 0 ? `Cart, ${cartCount} item${cartCount === 1 ? '' : 's'}` : 'Cart';
   const accountHref = session ? '/account' : '/account/login';
@@ -390,8 +391,9 @@ export default function Header() {
               </Link>
             )}
 
-            {overlay && <span className="my-auto h-6 w-px bg-white" aria-hidden="true" />}
+            {overlay && SHOP_OPEN && <span className="my-auto h-6 w-px bg-white" aria-hidden="true" />}
 
+            {SHOP_OPEN && (
             <Link
               href="/cart"
               aria-label={cartLabel}
@@ -403,6 +405,7 @@ export default function Header() {
               <FaIcon name="cart-shopping" className="h-[24px] w-[24px]" />
               <CartBadge count={cartCount} className="absolute -right-1.5 -top-1.5" />
             </Link>
+            )}
           </div>
 
           {/* ── Phone actions: the menu button holds the cart and account too ── */}
@@ -443,6 +446,7 @@ export default function Header() {
               <MobileGroup items={VIBES} isActive={(href) => isActive(pathname, href)} onNavigate={() => setMenuOpen(false)} />
 
               <div className="mt-4 border-t-2 border-[#0B0A07]/15 pt-3">
+                {SHOP_OPEN && (
                 <ul className="mb-3 flex flex-col gap-0.5">
                   <li>
                     <Link
@@ -460,6 +464,7 @@ export default function Header() {
                     </Link>
                   </li>
                 </ul>
+                )}
                 <div className="px-1">
                 {session ? (
                   <Link

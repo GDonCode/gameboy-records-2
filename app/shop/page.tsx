@@ -8,11 +8,14 @@ import ClubPointsInfo from '@/components/shop/ClubPointsInfo';
 import JsonLd from '@/components/JsonLd';
 import { getCatalog } from '@/lib/catalog';
 import { supabaseAdmin } from '@/lib/supabase-admin';
-import { ARTIST, OG_IMAGE, SITE_URL } from '@/lib/site';
+import Button from '@/components/ui/Button';
+import { ARTIST, OG_IMAGE, SHOP_OPEN, SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Shop',
-  description: `Limited apparel from ${ARTIST} and Gameboy Records. Tees and hoodies from the Rise Collection, made in small runs. Members earn Club Points on every order.`,
+  description: SHOP_OPEN
+    ? `Limited apparel from ${ARTIST} and Gameboy Records. Tees and hoodies from the Rise Collection, made in small runs. Members earn Club Points on every order.`
+    : `Gameboy Records merch is coming soon. Sign up to get first access when it drops.`,
   alternates: { canonical: '/shop' },
   openGraph: { url: '/shop', title: 'Shop | Gameboy Records', images: [OG_IMAGE] },
 };
@@ -25,7 +28,25 @@ async function memberBalance(): Promise<{ signedIn: boolean; balance: number | n
   return { signedIn: true, balance: data?.points_balance ?? 0 };
 }
 
+function ComingSoon() {
+  return (
+    <PageShell>
+      <section aria-label="Merch coming soon" className="flex flex-1 flex-col items-center justify-center gap-8 bg-ink px-4 py-24 text-center">
+        <PageTitle tone="dark" ghost="Merch" kicker="Merch" subtitle="Limited runs. Playaz Club members hear first.">
+          Coming soon
+        </PageTitle>
+        <p className="m-0 max-w-[44ch] text-mist">The shop isn’t open yet. Sign up to get first access when the merch drops.</p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Button href="/account/login?mode=register" variant="green" size="lg">Sign up</Button>
+          <Button href="/music" variant="outline" size="lg">Listen now</Button>
+        </div>
+      </section>
+    </PageShell>
+  );
+}
+
 export default async function ShopPage() {
+  if (!SHOP_OPEN) return <ComingSoon />;
   const [catalog, member] = await Promise.all([getCatalog(), memberBalance().catch(() => ({ signedIn: false, balance: null }))]);
   const { products } = catalog;
 

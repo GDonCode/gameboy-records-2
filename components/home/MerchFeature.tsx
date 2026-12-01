@@ -8,6 +8,7 @@ import Button from '@/components/ui/Button';
 import SectionTitle from '@/components/home/SectionTitle';
 import MerchChains from '@/components/home/MerchChains';
 import { getCatalog } from '@/lib/catalog';
+import { SHOP_OPEN } from '@/lib/site';
 
 export default async function MerchFeature() {
   const { products } = await getCatalog();
@@ -41,7 +42,7 @@ export default async function MerchFeature() {
 
         <div className="relative z-20 mt-12 flex flex-col items-center gap-5 text-center">
           <p className="m-0 max-w-[44ch] text-[0.95rem] md:text-[1.05rem] leading-relaxed">
-            The merch is almost here. Sign up to get first access when it drops.
+            {SHOP_OPEN ? 'The merch is here.' : 'Merch is coming soon.'} Sign up to get first access when it drops.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
             <Button href="/account/login?mode=register" variant="green" size="lg">
