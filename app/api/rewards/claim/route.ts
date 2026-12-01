@@ -5,8 +5,8 @@ import { claimReward } from '@/lib/claims';
 
 export async function POST(request: Request) {
   const session = await auth();
-  const userId = (session?.user as any)?.id as string | undefined;
-  if (!session?.user || !userId || (session.user as any).role !== 'user') {
+  const userId = session?.user?.id;
+  if (!session?.user || !userId || session.user.role !== 'user') {
     return NextResponse.json({ error: 'Not authenticated.' }, { status: 401 });
   }
 

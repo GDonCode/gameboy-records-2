@@ -26,7 +26,7 @@ export default async function AccountPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const session = await auth();
-  if (!session?.user?.id || (session.user as any).role !== 'user') {
+  if (!session?.user?.id || session.user.role !== 'user') {
     redirect('/account/login');
   }
 

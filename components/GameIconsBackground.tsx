@@ -271,7 +271,6 @@ export default function GameIconsBackground({
       document.removeEventListener('visibilitychange', handleVisibility);
       cancelAnimationFrame(frameId);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [color, density, layerCount, opacity, icons]);
 
   return (

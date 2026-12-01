@@ -3,11 +3,13 @@ import 'next-auth';
 
 declare module 'next-auth' {
   interface User {
+    role?: string;
     isAdmin?: boolean;
   }
   interface Session {
     user: {
       id: string;
+      role?: string;
       name?: string | null;
       email?: string | null;
       isAdmin?: boolean;

@@ -14,6 +14,7 @@ export default function LazyMount({ children, className = '' }: { children: Reac
     const el = ref.current;
     if (!el || near) return;
     if (!('IntersectionObserver' in window)) {
+// eslint-disable-next-line react-hooks/set-state-in-effect -- no IntersectionObserver: mount at once
       setNear(true);
       return;
     }

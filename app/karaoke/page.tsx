@@ -473,6 +473,7 @@ export default function KaraokePage() {
 
   // Reset playback state whenever the song changes
   useEffect(() => {
+// eslint-disable-next-line react-hooks/set-state-in-effect -- resetting playback state when the song changes
     setIsPlaying(false);
     setEnded(false);
     setCurrentTime(0);
@@ -490,6 +491,7 @@ export default function KaraokePage() {
   // Determine which lyric line is active based on currentTime
   useEffect(() => {
     if (syncOn) {
+// eslint-disable-next-line react-hooks/set-state-in-effect -- follows the recorder's current line while syncing
       setActiveIndex(syncLine);
       return;
     }
@@ -603,6 +605,7 @@ export default function KaraokePage() {
 
   // ── Word-sync recorder (dev tool: open the page with ?sync in the URL) ──
   useEffect(() => {
+// eslint-disable-next-line react-hooks/set-state-in-effect -- reads the URL, which only exists in the browser
     setSyncEnabled(new URLSearchParams(window.location.search).has('sync'));
   }, []);
 

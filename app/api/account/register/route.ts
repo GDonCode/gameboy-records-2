@@ -4,11 +4,13 @@ import bcrypt from 'bcryptjs';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { awardPoints, SIGNUP_BONUS } from '@/lib/points';
 import { validateNewPassword } from '@/lib/account-validation';
+import { rateLimited, tooManyRequests } from '@/lib/rate-limit';
 
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: Request) {
+  if (rateLimited(request, 'register', 10, 60 * 60_000)) return tooManyRequests();
   let body: unknown;
   try {
     body = await request.json();

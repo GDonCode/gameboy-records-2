@@ -47,7 +47,7 @@ npx pm2 start "npm run start -- -p 3000" --name gameboy-records   # behind Nginx
 
 ## 4. Launch checklist
 
-- [ ] Remove `SITE_PASSWORD` (this also opens `robots.txt` to search engines)
+- [ ] Make sure no `SITE_PASSWORD` variable is left in hPanel (the password gate has been removed from the code, so the site is public)
 - [ ] `NEXT_PUBLIC_SITE_URL` and `NEXTAUTH_URL` match the live domain
 - [ ] Place a test order end to end: cart → WooCommerce payment page → order shows under My orders → Club Points added
 - [ ] Replace `public/assets/placeholder.jpg` with real photography (every use is marked "This is a placeholder image")

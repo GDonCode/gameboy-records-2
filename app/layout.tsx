@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 import './globals.css';
 import SessionProviderWrapper from '@/components/SessionProviderWrapper';
 import PlayerProvider from '@/components/player/PlayerProvider';
@@ -36,6 +37,8 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
   },
   alternates: { canonical: '/' },
+  // Search Console: set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION to the token it gives you.
+  verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined },
 };
 
 export const viewport: Viewport = {
@@ -88,6 +91,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+        {/* Visitor analytics (Plausible: no cookies, no consent banner). Off until NEXT_PUBLIC_PLAUSIBLE_DOMAIN is set. */}
+        {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN && (
+          <Script defer data-domain={process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN} src="https://plausible.io/js/script.js" strategy="afterInteractive" />
+        )}
         <SessionProviderWrapper>
           <PlayerProvider>
             {children}

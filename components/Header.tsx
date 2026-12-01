@@ -156,6 +156,7 @@ export default function Header() {
   // on load, and scrolling inside a panel (the Music crate, say) never hides it.
   useEffect(() => {
     lastScrollY.current = window.scrollY;
+// eslint-disable-next-line react-hooks/set-state-in-effect -- initial scroll position, read from the browser on mount
     setScrolled(window.scrollY > 8);
     function handleScroll() {
       const currentY = window.scrollY;
@@ -171,6 +172,7 @@ export default function Header() {
   // is on screen.
   useEffect(() => {
     if (!onHome) {
+// eslint-disable-next-line react-hooks/set-state-in-effect -- clears the highlight when leaving Home
       setInView({});
       return;
     }

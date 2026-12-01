@@ -139,7 +139,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async jwt({ token, user, trigger }) {
       if (user) {
         token.accountId = user.id;
-        token.role = (user as any).role;
+        token.role = user.role;
         token.signedInAt = Date.now();
         token.sessionCheckedAt = Date.now();
       }
@@ -165,8 +165,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
     async session({ session, token }) {
       if (session.user) {
-        (session.user as any).id = token.accountId;
-        (session.user as any).role = token.role;
+        session.user.id = token.accountId as string;
+        session.user.role = token.role;
       }
       return session;
     },
