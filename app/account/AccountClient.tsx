@@ -77,8 +77,7 @@ export default function AccountClient({ user, orders, addresses, security, suppo
     <div className="flex-1 min-h-0 flex flex-col">
       <div
         ref={scrollRef}
-        className="flex-1 min-h-0 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden bg-[#145A32] bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: 'url(/assets/account-bg.png)' }}
+        className="flex-1 min-h-0 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden"
       >
         <AccountSidebar activeTab={tab} onSelectTab={selectTab} signOutAction={signOutAction} className="hidden md:block" />
 
