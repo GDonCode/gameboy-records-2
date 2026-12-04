@@ -222,7 +222,7 @@ export default function HomeTab({
         </h2>
         <ul className="flex flex-col gap-3 text-[#0B0A07]/80" style={BODY}>
           <li>
-            <span className="text-[#05652E]">40 point welcome bonus</span> just for joining. You&apos;re already on your way.
+            <span className="text-[#05652E]">40 point welcome bonus</span>{' '}just for joining. You&apos;re already on your way.
           </li>
           <li>
             <span className="text-[#05652E]">1 point</span> for every $1 spent on Gameboy Records merch.
@@ -231,7 +231,7 @@ export default function HomeTab({
             <span className="text-[#05652E]">Bonus Club Points</span> on new drops and live show nights. Watch for them.
           </li>
           <li>
-            <span className="text-[#05652E]">Claim your rewards</span> as you level up. Tap CLAIM on an unlocked reward and we&apos;ll be in touch about delivery.
+            <span className="text-[#05652E]">Claim your rewards</span>{' '}as you level up. Tap CLAIM on an unlocked reward and we&apos;ll be in touch about delivery.
           </li>
         </ul>
       </Panel>

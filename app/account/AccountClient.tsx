@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { LogOut } from 'lucide-react';
+import GameIconsBackground from '@/components/GameIconsBackground';
 import AccountSidebar from '@/components/AccountSidebar';
 import AccountBottomNav from '@/components/account/AccountBottomNav';
 import HomeTab from '@/components/account/HomeTab';
@@ -78,7 +79,9 @@ export default function AccountClient({ user, orders, addresses, security, suppo
       <div ref={scrollRef} className="paper-ink flex-1 min-h-0 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden">
         <AccountSidebar activeTab={tab} onSelectTab={selectTab} signOutAction={signOutAction} className="hidden md:block" />
 
-        <main id="main" ref={mainRef} className="flex-1 md:min-h-0 md:overflow-y-auto px-5 md:px-10 pt-8 pb-12 md:pt-10 md:pb-16">
+        <div className="relative isolate flex-1 flex flex-col md:min-h-0 md:min-w-0">
+        <GameIconsBackground />
+        <main id="main" ref={mainRef} className="relative z-[1] flex-1 md:min-h-0 md:overflow-y-auto px-5 md:px-10 pt-8 pb-12 md:pt-10 md:pb-16">
           <div className="max-w-[960px] mx-auto flex flex-col gap-6">
             {/* Phones: the sidebar's Log out lives here, since the sections are in the bottom bar. */}
             <form action={signOutAction} className="md:hidden self-end -mb-2">
@@ -95,6 +98,7 @@ export default function AccountClient({ user, orders, addresses, security, suppo
             {renderTab()}
           </div>
         </main>
+        </div>
       </div>
       <AccountBottomNav activeTab={tab} onSelectTab={selectTab} />
     </div>
