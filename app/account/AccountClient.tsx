@@ -75,13 +75,14 @@ export default function AccountClient({ user, orders, addresses, security, suppo
 
   return (
     <div className="flex-1 min-h-0 flex flex-col">
-      <div ref={scrollRef} className="paper-ink flex-1 min-h-0 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden">
+      <div
+        ref={scrollRef}
+        className="flex-1 min-h-0 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden bg-[#145A32] bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: 'url(/assets/account-bg.png)' }}
+      >
         <AccountSidebar activeTab={tab} onSelectTab={selectTab} signOutAction={signOutAction} className="hidden md:block" />
 
-        <div
-          className="flex-1 flex flex-col md:min-h-0 md:min-w-0 bg-[#145A32] bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url(/assets/account-bg.png)" }}
-        >
+        <div className="flex-1 flex flex-col md:min-h-0 md:min-w-0">
         <main id="main" ref={mainRef} className="flex-1 md:min-h-0 md:overflow-y-auto px-5 md:px-10 pt-8 pb-12 md:pt-10 md:pb-16">
           <div className="max-w-[960px] mx-auto flex flex-col gap-6">
             {/* Phones: the sidebar's Log out lives here, since the sections are in the bottom bar. */}
