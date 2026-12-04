@@ -61,7 +61,7 @@ export default async function AccountPage({
   return (
     <div
       className="flex flex-col h-dvh overflow-hidden bg-[#145A32] bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: 'url(/assets/account-bg.png)' }}
+      style={{ backgroundImage: 'url(/assets/account-bg.svg)' }}
     >
       <Header />
       <AccountClient
