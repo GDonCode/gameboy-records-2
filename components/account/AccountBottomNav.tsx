@@ -17,7 +17,7 @@ export default function AccountBottomNav({ activeTab, onSelectTab }: { activeTab
   return (
     <nav
       aria-label="Account sections"
-      className="on-light md:hidden shrink-0 border-t-[3px] border-[#067F3A] bg-white pb-[env(safe-area-inset-bottom)]"
+      className="on-light shrink-0 border-t-[3px] border-[#067F3A] bg-white pb-[env(safe-area-inset-bottom)]"
     >
       <ul className="m-0 flex list-none p-0">
         {ITEMS.map(({ tab, label, icon: Icon }) => {
