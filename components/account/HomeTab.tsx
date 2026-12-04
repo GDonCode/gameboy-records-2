@@ -1,8 +1,6 @@
 // components/account/HomeTab.tsx
 import { Check, Disc3, Gift, Lock, Shirt, Sticker, Tag, Ticket, Truck, type LucideIcon } from 'lucide-react';
 import { REWARD_TIERS, getRewardProgress, type RewardTier } from '@/lib/rewards';
-import { SHOP_OPEN } from '@/lib/site';
-import { WELCOME_DISCOUNT_PERCENT } from '@/lib/club';
 import { Panel, TabHeading } from './Panel';
 import ClaimButton from './ClaimButton';
 import QuestsPanel from './QuestsPanel';
@@ -46,15 +44,15 @@ function RewardPass({ points, claims }: { points: number; claims: RewardClaim[] 
             state === 'unlocked'
               ? 'bg-[#067F3A] border-[#067F3A] text-white'
               : state === 'next'
-                ? 'bg-white border-[#067F3A] text-[#05652E] shadow-[0_0_0_4px_rgba(6,127,58,0.18)]'
-                : 'bg-[#F5F5F5] border-[#0B0A07]/20 text-[#0B0A07]/45';
+                ? 'bg-[#F7F7F7] border-[#067F3A] text-[#05652E] shadow-[0_0_0_4px_rgba(6,127,58,0.18)]'
+                : 'bg-[#F7F7F7] border-[#0B0A07]/20 text-[#0B0A07]/45';
 
           const cardClass =
             state === 'unlocked'
               ? 'border-[#067F3A] bg-[#E6F3EB] shadow-[4px_4px_0_#067F3A]'
               : state === 'next'
-                ? 'border-[#067F3A] bg-white shadow-[4px_4px_0_#E2BA0A]'
-                : 'border-[#0B0A07]/15 bg-[#F5F5F5]';
+                ? 'border-[#067F3A] bg-[#F7F7F7] shadow-[4px_4px_0_#067F3A]'
+                : 'border-[#0B0A07]/15 bg-[#F7F7F7]';
 
           return (
             <div key={tier.level} className="relative z-10 flex-1 flex flex-col items-center">
@@ -148,12 +146,11 @@ export default function HomeTab({
         <div className="flex-1">
           <TabHeading
             tone="light"
-            eyebrow="GAMEBOY REWARDS"
             title={`Welcome back, ${firstName}`}
             subtitle={`Member since ${memberSince}`}
           />
         </div>
-        <dl className="lg:w-[300px] flex flex-col gap-4 rounded-none bg-[#F5F5F5] p-5">
+        <dl className="lg:w-[300px] flex flex-col gap-4 rounded-none bg-[#F7F7F7] p-5">
           {stats.map((s) => (
             <div key={s.label} className="flex items-center justify-between gap-4" style={BODY}>
               <dt className="text-[0.85em] text-[#0B0A07]/70">{s.label}</dt>
@@ -164,16 +161,6 @@ export default function HomeTab({
           ))}
         </dl>
       </Panel>
-
-      {/* Welcome offer */}
-      {!SHOP_OPEN && (
-      <div className="flex items-center gap-3 rounded-none border-2 border-[#E2BA0A] bg-white shadow-[4px_4px_0_#E2BA0A] px-5 py-4" role="status">
-        <Gift className="w-5 h-5 shrink-0 text-[#05652E]" />
-        <span className="text-[0.9em] text-[#0B0A07]" style={BODY}>
-          {WELCOME_DISCOUNT_PERCENT}% off your first order in the first merch drop is reserved for you. It&apos;s applied at checkout, no code needed.
-        </span>
-      </div>
-      )}
 
       {/* Reward pass */}
       <Panel className="flex flex-col gap-8">
@@ -222,16 +209,16 @@ export default function HomeTab({
         </h2>
         <ul className="flex flex-col gap-3 text-[#0B0A07]/80" style={BODY}>
           <li>
-            <span className="text-[#05652E]">40 point welcome bonus</span>{' '}just for joining. You&apos;re already on your way.
+            <span className="text-[#05652E] underline underline-offset-4" style={{ fontFamily: "\'Poppins_semibold\', sans-serif" }}>40 point welcome bonus</span>{' '}just for joining. You&apos;re already on your way.
           </li>
           <li>
-            <span className="text-[#05652E]">1 point</span> for every $1 spent on Gameboy Records merch.
+            <span className="text-[#05652E] underline underline-offset-4" style={{ fontFamily: "\'Poppins_semibold\', sans-serif" }}>1 point</span> for every $1 spent on Gameboy Records merch.
           </li>
           <li>
-            <span className="text-[#05652E]">Bonus Club Points</span> on new drops and live show nights. Watch for them.
+            <span className="text-[#05652E] underline underline-offset-4" style={{ fontFamily: "\'Poppins_semibold\', sans-serif" }}>Bonus Club Points</span> on new drops and live show nights. Watch for them.
           </li>
           <li>
-            <span className="text-[#05652E]">Claim your rewards</span>{' '}as you level up. Tap CLAIM on an unlocked reward and we&apos;ll be in touch about delivery.
+            <span className="text-[#05652E] underline underline-offset-4" style={{ fontFamily: "\'Poppins_semibold\', sans-serif" }}>Claim your rewards</span>{' '}as you level up. Tap CLAIM on an unlocked reward and we&apos;ll be in touch about delivery.
           </li>
         </ul>
       </Panel>

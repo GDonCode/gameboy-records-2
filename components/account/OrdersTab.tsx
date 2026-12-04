@@ -34,7 +34,7 @@ function OrderCard({ order }: { order: Order }) {
   const itemCount = order.items.reduce((n, i) => n + i.quantity, 0);
 
   return (
-    <article className="bg-[#F5F5F5] border border-[rgba(6,127,58,0.3)] rounded-none overflow-hidden" style={BODY}>
+    <article className="bg-[#F7F7F7] border border-[rgba(6,127,58,0.3)] rounded-none overflow-hidden" style={BODY}>
       <header className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-[rgba(6,127,58,0.2)]">
         <div className="flex flex-col">
           <span className="text-[#0B0A07]" style={MONO}>Order #{order.number}</span>

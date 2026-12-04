@@ -31,7 +31,7 @@ export function TabHeading({ eyebrow, title, subtitle, tone = 'dark' }: { eyebro
 
 export function Panel({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <section className={`bg-white text-[#0B0A07] border-2 border-white shadow-[6px_6px_0_#05652E] p-6 md:p-8 ${className}`}>
+    <section className={`bg-[#F7F7F7] text-[#0B0A07] border-2 border-[#F7F7F7] shadow-[6px_6px_0_#067F3A] p-6 md:p-8 ${className}`}>
       {children}
     </section>
   );

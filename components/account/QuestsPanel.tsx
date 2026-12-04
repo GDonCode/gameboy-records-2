@@ -30,7 +30,6 @@ export default function QuestsPanel({
 
   const open = quests.filter((q) => !q.done);
   const done = quests.filter((q) => q.done);
-  const available = open.reduce((sum, q) => sum + q.points, 0);
 
   async function subscribe(quest: QuestStatus) {
     setBusyId(quest.id);
@@ -60,9 +59,7 @@ export default function QuestsPanel({
           Quests
         </h2>
         <p className="text-[0.9em] text-[#0B0A07]/70" style={BODY}>
-          {available > 0
-            ? `${available} pts up for grabs. Daily quests reset at midnight.`
-            : 'All quests complete. Daily quests reset at midnight.'}
+          {open.length > 0 ? 'Daily quests reset at midnight.' : 'All quests complete. Daily quests reset at midnight.'}
         </p>
       </div>
 

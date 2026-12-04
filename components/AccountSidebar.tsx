@@ -15,7 +15,6 @@ import type { AccountTab } from '@/components/account/types';
 interface NavItem {
   tab: AccountTab;
   label: string;
-  subtitle: string;
   icon: LucideIcon;
 }
 
@@ -28,15 +27,15 @@ const NAV_GROUPS: NavGroup[] = [
   {
     heading: 'Playaz Club',
     items: [
-      { tab: 'home', label: 'Home', subtitle: 'Club Points & rewards', icon: House },
-      { tab: 'orders', label: 'My orders', subtitle: 'Current & archived orders', icon: Truck },
+      { tab: 'home', label: 'Home', icon: House },
+      { tab: 'orders', label: 'My orders', icon: Truck },
     ],
   },
   {
     heading: 'Settings',
     items: [
-      { tab: 'personal', label: 'Personal info', subtitle: 'Photo, name, email & address', icon: UserRound },
-      { tab: 'security', label: 'Login & security', subtitle: 'Password & sign-in', icon: Lock },
+      { tab: 'personal', label: 'Personal info', icon: UserRound },
+      { tab: 'security', label: 'Login & security', icon: Lock },
     ],
   },
 ];
@@ -44,7 +43,6 @@ const NAV_GROUPS: NavGroup[] = [
 const SUPPORT_ITEM: NavItem = {
   tab: 'support',
   label: 'Customer support',
-  subtitle: 'Get help with orders & more',
   icon: MessageCircleMore,
 };
 
@@ -68,11 +66,10 @@ function IconTile({ icon: Icon }: { icon: LucideIcon }) {
   );
 }
 
-function RowText({ label, subtitle }: { label: string; subtitle: string }) {
+function RowText({ label }: { label: string }) {
   return (
     <span className="flex flex-col min-w-0">
       <span style={{ fontFamily: "'Poppins_semibold', 'Poppins', sans-serif" }}>{label}</span>
-      <span className="text-[0.8em] text-[#0B0A07]/70">{subtitle}</span>
     </span>
   );
 }
@@ -94,7 +91,7 @@ export default function AccountSidebar({
         className={`${ROW_BASE} ${active ? ROW_ACTIVE : ROW_IDLE}`}
       >
         <IconTile icon={item.icon} />
-        <RowText label={item.label} subtitle={item.subtitle} />
+        <RowText label={item.label} />
       </button>
     );
   };
@@ -130,7 +127,7 @@ export default function AccountSidebar({
           <form action={signOutAction}>
             <button type="submit" className={`${ROW_BASE} ${ROW_IDLE}`}>
               <IconTile icon={LogOut} />
-              <RowText label="Log out" subtitle="Sign out of this device" />
+              <RowText label="Log out" />
             </button>
           </form>
         </div>
