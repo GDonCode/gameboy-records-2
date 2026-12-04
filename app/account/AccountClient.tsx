@@ -83,8 +83,8 @@ export default function AccountClient({ user, orders, addresses, security, suppo
         <div className="flex-1 flex flex-col md:min-h-0 md:min-w-0">
         <main id="main" ref={mainRef} className="flex-1 md:min-h-0 md:overflow-y-auto px-5 md:px-10 pt-[calc(var(--header-h)+2rem)] pb-12 md:pt-[calc(var(--header-h)+2.5rem)] md:pb-16">
           <div className="max-w-[960px] mx-auto flex flex-col gap-6">
-            {/* The sidebar is hidden, so Log out lives here and the sections are in the bottom bar. */}
-            <form action={signOutAction} className="self-end -mb-2">
+            {/* Phones: the sidebar's Log out lives here, since the sections are in the bottom bar. */}
+            <form action={signOutAction} className="md:hidden self-end -mb-2">
               <button
                 type="submit"
                 className="inline-flex items-center gap-2 border-0 bg-transparent p-0 text-[0.85em] tracking-[0.1em] text-[#38B26A] cursor-pointer"
