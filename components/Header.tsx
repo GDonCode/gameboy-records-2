@@ -169,6 +169,18 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // The Account page scrolls inside its own panels, not the window, so frost the band once any of them is scrolled.
+  const onAccount = pathname.startsWith('/account');
+  useEffect(() => {
+    if (!onAccount) return;
+    function handleInnerScroll(e: Event) {
+      const el = e.target;
+      if (el instanceof HTMLElement && (el.id === 'main' || el.dataset.accountScroll !== undefined)) setScrolled(el.scrollTop > 8);
+    }
+    document.addEventListener('scroll', handleInnerScroll, { capture: true, passive: true });
+    return () => document.removeEventListener('scroll', handleInnerScroll, { capture: true });
+  }, [onAccount]);
+
   // On Home the Shows and Music links point at their sections further down the page, and light up while the section
   // is on screen.
   useEffect(() => {
