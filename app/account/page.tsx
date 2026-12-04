@@ -11,6 +11,7 @@ import { getSecurityInfo } from '@/lib/account-security';
 import { getOrders } from '@/lib/orders';
 import { getSupportRequests } from '@/lib/support-requests';
 import { isAccountTab, type AccountUser } from '@/components/account/types';
+import AccountBackground from '@/components/account/AccountBackground';
 import AccountClient from './AccountClient';
 
 export const revalidate = 0;
@@ -60,9 +61,8 @@ export default async function AccountPage({
 
   return (
     <div
-      className="relative flex flex-col h-dvh overflow-hidden bg-[#145A32] bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: 'url(/assets/account-bg.svg)' }}
-    >
+      className="relative flex flex-col h-dvh overflow-hidden bg-[#0B0A07]">
+      <AccountBackground />
       <div className="absolute inset-x-0 top-0 z-40">
         <Header />
       </div>
