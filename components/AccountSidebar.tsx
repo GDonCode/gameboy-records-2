@@ -102,7 +102,7 @@ export default function AccountSidebar({
   return (
     <aside
       aria-label="Account navigation"
-      className={`flex-shrink-0 w-full md:w-[300px] md:h-full md:overflow-y-auto on-light bg-white/85 backdrop-blur-md text-[#0B0A07] px-4 pt-8 pb-10 md:pt-8 md:border-r md:border-white/50 md:shadow-[4px_0_24px_-8px_rgba(0,0,0,0.35)] ${className}`}
+      className={`flex-shrink-0 w-full md:w-[300px] md:h-full md:overflow-y-auto on-light bg-white/85 backdrop-blur-md text-[#0B0A07] px-4 pt-[calc(var(--header-h)+1.5rem)] pb-10 md:border-r md:border-white/50 md:shadow-[4px_0_24px_-8px_rgba(0,0,0,0.35)] ${className}`}
       style={{ fontFamily: "'Poppins', sans-serif" }}
     >
       <nav className="flex flex-col">
