@@ -54,7 +54,7 @@ interface AccountSidebarProps {
 }
 
 const ROW_BASE =
-  'group flex items-center gap-4 w-full pl-3 pr-3 py-1.5 rounded-r-[10px] border-l-[3px] text-left transition-colors duration-200 cursor-pointer';
+  'group flex items-center gap-4 w-full pl-3 pr-3 py-1.5 rounded-none border-l-[3px] text-left transition-colors duration-200 cursor-pointer';
 const ROW_IDLE = 'border-transparent text-[#0B0A07] hover:bg-[#067F3A]/10';
 const ROW_ACTIVE = 'border-[#067F3A] bg-[#067F3A]/15 text-[#067F3A]';
 
@@ -99,10 +99,10 @@ export default function AccountSidebar({
   return (
     <aside
       aria-label="Account navigation"
-      className={`flex-shrink-0 w-full md:w-[300px] md:h-full md:overflow-hidden on-light bg-white/85 backdrop-blur-md text-[#0B0A07] px-4 pt-[calc(var(--header-h)+0.5rem)] pb-4 md:border-r md:border-white/50 md:shadow-[4px_0_24px_-8px_rgba(0,0,0,0.35)] ${className}`}
+      className={`flex-shrink-0 w-full md:w-[300px] md:self-start md:ml-6 md:mt-[calc(var(--header-h)+1.5rem)] rounded-none on-light bg-white/85 backdrop-blur-md text-[#0B0A07] p-4 md:border md:border-white/50 md:shadow-[0_8px_24px_-8px_rgba(0,0,0,0.35)] ${className}`}
       style={{ fontFamily: "'Poppins', sans-serif" }}
     >
-      <nav className="flex flex-col h-full">
+      <nav className="flex flex-col">
         {NAV_GROUPS.map((group) => (
           <div key={group.heading} className="flex flex-col gap-0.5 py-2 border-b border-[#0B0A07]/15">
             <h2

@@ -1,7 +1,7 @@
 // components/account/SecurityTab.tsx
 'use client';
 
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { signIn, signOut } from 'next-auth/react';
 import {
@@ -89,44 +89,6 @@ function PasswordInput({
       </div>
       {hint && <p id={`${id}-hint`} className="mt-1 text-[0.75em] text-[#0B0A07]/55">{hint}</p>}
     </div>
-  );
-}
-
-// ── SIGN-IN METHODS ──────────────────────────────────────────────────────────
-function MethodRow({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: ReactNode }) {
-  return (
-    <li className="flex items-start gap-4 py-4">
-      <span className="flex items-center justify-center w-10 h-10 flex-shrink-0 rounded-full bg-[#067F3A]/15 border border-[#067F3A]/40">
-        <Icon className="w-[18px] h-[18px] text-[#05652E]" />
-      </span>
-      <div className="min-w-0">
-        <p className="text-[#0B0A07]" style={SEMI}>{title}</p>
-        <div className="text-[0.85em] text-[#0B0A07]/70">{children}</div>
-      </div>
-    </li>
-  );
-}
-
-function SignInMethods({ email, security }: { email: string; security: SecurityInfo }) {
-  return (
-    <Panel className="flex flex-col gap-2">
-      <h2 className="text-[1.15em] text-[#0B0A07]" style={SEMI}>Ways to sign in</h2>
-      <ul className="flex flex-col divide-y divide-[#0B0A07]/15" style={BODY}>
-        <MethodRow icon={KeyRound} title="Email and password">
-          {security.hasPassword ? (
-            <>
-              <span className="break-all">{email}</span> ·{' '}
-              {security.passwordChangedAt ? `password last changed ${formatDate(security.passwordChangedAt)}` : 'password set'}
-            </>
-          ) : (
-            'Not set up. Add a password below to sign in without Google.'
-          )}
-        </MethodRow>
-        <MethodRow icon={Mail} title="Google">
-          Works when <span className="break-all">{email}</span> is a Google account.
-        </MethodRow>
-      </ul>
-    </Panel>
   );
 }
 
@@ -421,8 +383,7 @@ function ActivityPanel({ security }: { security: SecurityInfo }) {
 export default function SecurityTab({ email, security }: { email: string; security: SecurityInfo }) {
   return (
     <div className="flex flex-col gap-8">
-      <TabHeading title="Login & security" subtitle="Your password, sign-in methods and recent account activity." />
-      <SignInMethods email={email} security={security} />
+      <TabHeading title="Login & security" subtitle="Your password and recent account activity." />
       <PasswordPanel email={email} hasPassword={security.hasPassword} />
       <DevicesPanel hasPassword={security.hasPassword} />
       <ActivityPanel security={security} />

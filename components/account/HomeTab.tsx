@@ -142,7 +142,7 @@ export default function HomeTab({
   return (
     <div className="flex flex-col gap-8">
       {/* Welcome */}
-      <Panel className="flex flex-col lg:flex-row lg:items-center gap-8">
+      <Panel className="flex flex-col md:flex-row md:items-center gap-8">
         <div className="flex-1">
           <TabHeading
             tone="light"
@@ -150,7 +150,7 @@ export default function HomeTab({
             subtitle={`Member since ${memberSince}`}
           />
         </div>
-        <dl className="lg:w-[300px] flex flex-col gap-4 rounded-none bg-[#F7F7F7] p-5">
+        <dl className="md:w-[300px] flex flex-col gap-4 rounded-none border border-[#067F3A] bg-[#E6F3EB] p-5">
           {stats.map((s) => (
             <div key={s.label} className="flex items-center justify-between gap-4" style={BODY}>
               <dt className="text-[0.85em] text-[#0B0A07]/70">{s.label}</dt>
