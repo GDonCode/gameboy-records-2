@@ -74,7 +74,7 @@ export default function AccountClient({ user, orders, addresses, security, suppo
   }
 
   return (
-    <div className="flex-1 min-h-0 flex flex-col">
+    <div className="relative z-[1] flex-1 min-h-0 flex flex-col">
       <div
         ref={scrollRef}
         className="flex-1 min-h-0 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden"
