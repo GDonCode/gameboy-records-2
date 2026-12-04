@@ -29,9 +29,14 @@ export function TabHeading({ eyebrow, title, subtitle, tone = 'dark' }: { eyebro
   );
 }
 
-export function Panel({ children, className = '' }: { children: ReactNode; className?: string }) {
+/** `tone="glass"` is a dark frosted card for the black/green page background; the default is the white paper card. */
+export function Panel({ children, className = '', tone = 'paper' }: { children: ReactNode; className?: string; tone?: 'paper' | 'glass' }) {
+  const look =
+    tone === 'glass'
+      ? 'text-white bg-[#0B0A07]/60 backdrop-blur-xl border border-white/15 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.7)]'
+      : 'bg-white text-[#0B0A07] border-2 border-white shadow-[6px_6px_0_#05652E]';
   return (
-    <section className={`bg-white text-[#0B0A07] border-2 border-white shadow-[6px_6px_0_#05652E] p-6 md:p-8 ${className}`}>
+    <section className={`${look} p-6 md:p-8 ${className}`}>
       {children}
     </section>
   );
