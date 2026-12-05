@@ -19,12 +19,12 @@ export default async function MerchFeature() {
   const pieces = [...withImage.filter((p) => isTee(p.name)), ...withImage.filter((p) => !isTee(p.name))].slice(0, 3);
   if (pieces.length === 0) return null;
   return (
-    <section aria-labelledby="merch-title" className="relative overflow-hidden on-light paper-deep text-ink section-y">
+    <section aria-labelledby="merch-title" className="relative overflow-hidden on-light paper-deep text-ink section-y pt-8! md:pt-12! xl:pt-16!">
       <div className="container-site max-w-[1560px]">
         <SectionTitle ghost="Merch" id="merch-title">
           Merch
         </SectionTitle>
-        <div className="relative mt-10 mx-auto max-w-[1180px]">
+        <div className="relative mt-6 mx-auto max-w-[1180px]">
           <ul inert data-chain-center className="list-none p-0 m-0 grid grid-cols-3 gap-3 md:gap-8 lg:gap-10">
             {pieces.map((p) => (
               <li key={p.id}>
@@ -42,9 +42,9 @@ export default async function MerchFeature() {
             ))}
           </ul>
 
-          {/* Sign-up call to action: centred over the product photos and the chains (the canvas is z-10). */}
-          <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center p-3">
-            <div className="pointer-events-auto flex max-w-[min(92%,30rem)] flex-col items-center gap-3 md:gap-5 bg-paper/95 px-5 py-5 md:px-10 md:py-8 text-center shadow-[0_18px_40px_rgba(11,10,7,0.45)] backdrop-blur-sm">
+          {/* Sign-up call to action: sits just below the product photos, on top of the chains (the canvas is z-10). */}
+          <div className="relative z-20 mt-8 md:mt-10 flex justify-center">
+            <div className="flex max-w-[min(92%,30rem)] flex-col items-center gap-3 md:gap-5 bg-paper/95 px-5 py-5 md:px-10 md:py-8 text-center shadow-[0_18px_40px_rgba(11,10,7,0.45)] backdrop-blur-sm">
               <p className="m-0 max-w-[36ch] text-[0.85rem] md:text-[1.05rem] leading-relaxed">
                 {SHOP_OPEN ? 'The merch is here.' : 'Merch is coming soon.'} Sign up and get {WELCOME_DISCOUNT_PERCENT}% off the first drop.
               </p>
