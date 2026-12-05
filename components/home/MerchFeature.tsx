@@ -24,32 +24,35 @@ export default async function MerchFeature() {
         <SectionTitle ghost="Merch" id="merch-title">
           Merch
         </SectionTitle>
-        <ul inert data-chain-center className="list-none p-0 m-0 mt-10 mx-auto max-w-[1180px] grid grid-cols-3 gap-3 md:gap-8 lg:gap-10">
-          {pieces.map((p) => (
-            <li key={p.id}>
-              <Link href={`/shop/${p.slug}`} aria-label={p.name} className="zoom-media group flex flex-col h-full">
-                {/* A recessed well: no border, the edges are shaded as if the tile were cut into the page */}
-                <div className="relative aspect-square bg-white">
-                  <Image src={p.images[0]} alt={p.name} fill sizes="(min-width: 1180px) 380px, 32vw" className="object-contain p-2 md:p-4" />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 shadow-[inset_4px_4px_10px_rgba(11,10,7,0.35),inset_-4px_-4px_10px_rgba(11,10,7,0.25)]"
-                  />
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="relative mt-10 mx-auto max-w-[1180px]">
+          <ul inert data-chain-center className="list-none p-0 m-0 grid grid-cols-3 gap-3 md:gap-8 lg:gap-10">
+            {pieces.map((p) => (
+              <li key={p.id}>
+                <Link href={`/shop/${p.slug}`} aria-label={p.name} className="zoom-media group flex flex-col h-full">
+                  {/* A recessed well: no border, the edges are shaded as if the tile were cut into the page */}
+                  <div className="relative aspect-square bg-white">
+                    <Image src={p.images[0]} alt={p.name} fill sizes="(min-width: 1180px) 380px, 32vw" className="object-contain p-2 md:p-4" />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 shadow-[inset_4px_4px_10px_rgba(11,10,7,0.35),inset_-4px_-4px_10px_rgba(11,10,7,0.25)]"
+                    />
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
 
-        <div className="relative z-20 mt-12 flex flex-col items-center gap-5 text-center">
-          <p className="m-0 max-w-[44ch] text-[0.95rem] md:text-[1.05rem] leading-relaxed">
-            {SHOP_OPEN ? 'The merch is here.' : 'Merch is coming soon.'} Sign up and get {WELCOME_DISCOUNT_PERCENT}% off the first drop.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-            <Button href="/account/login?mode=register" variant="green" size="lg">
-              {SHOP_OPEN ? 'Sign up' : `Sign up, get ${WELCOME_DISCOUNT_PERCENT}% off`}
-              <Icon name="arrow-right" className="w-3.5 h-3.5" />
-            </Button>
+          {/* Sign-up call to action: centred over the product photos and the chains (the canvas is z-10). */}
+          <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center p-3">
+            <div className="pointer-events-auto flex max-w-[min(92%,30rem)] flex-col items-center gap-3 md:gap-5 bg-paper/95 px-5 py-5 md:px-10 md:py-8 text-center shadow-[0_18px_40px_rgba(11,10,7,0.45)] backdrop-blur-sm">
+              <p className="m-0 max-w-[36ch] text-[0.85rem] md:text-[1.05rem] leading-relaxed">
+                {SHOP_OPEN ? 'The merch is here.' : 'Merch is coming soon.'} Sign up and get {WELCOME_DISCOUNT_PERCENT}% off the first drop.
+              </p>
+              <Button href="/account/login?mode=register" variant="green" size="lg">
+                {SHOP_OPEN ? 'Sign up' : `Sign up, get ${WELCOME_DISCOUNT_PERCENT}% off`}
+                <Icon name="arrow-right" className="w-3.5 h-3.5" />
+              </Button>
+            </div>
           </div>
         </div>
       </div>
