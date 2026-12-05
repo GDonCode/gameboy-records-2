@@ -213,7 +213,7 @@ export default function ShowsBoard({ shows, layout = 'page' }: { shows: Show[]; 
 
       <div
         className={`relative z-[1] flex flex-col items-center px-6 text-center ${
-          rail ? 'min-h-[100svh] justify-center pt-[calc(var(--header-h)+2.5rem)] pb-16' : 'py-20'
+          rail ? 'min-h-[100svh] justify-center pt-[calc(var(--header-h)+2.5rem)] pb-16' : 'py-10'
         }`}
       >
         <PageTitle tone={rail ? 'light' : 'dark'} ghost="Live" className="w-full max-w-[900px]" {...(rail ? { as: 'h2' as const, id: 'shows-title' } : {})}>
@@ -236,9 +236,6 @@ export default function ShowsBoard({ shows, layout = 'page' }: { shows: Show[]; 
           </>
         ) : (
           <>
-          <p className="mt-6 max-w-[560px]" style={{ fontFamily: BODY, fontSize: '1.1em', color: rail ? '#0B0A07' : '#e8f5ec', lineHeight: 1.6, opacity: 0.8 }}>
-            No shows are booked right now.
-          </p>
           <div className="flex flex-wrap items-center justify-center gap-10 mt-10">
             <Badge viewBox="0 0 640 640" d={ICON_CALENDAR} label="DATE — TBA" color={rail ? '#05652E' : undefined} />
             <Badge viewBox="0 0 384 512" d={ICON_PIN} label="VENUE — TBA" size="w-6 h-6" color={rail ? '#05652E' : undefined} />
@@ -267,7 +264,7 @@ export default function ShowsBoard({ shows, layout = 'page' }: { shows: Show[]; 
               required
               className={`shows-email-input ${rail ? 'shows-email-input--light' : ''}`}
             />
-            <button type="submit" disabled={isSubmitting} className={`shows-notify-btn glass-btn zoom-content justify-center ${rail ? 'glass-btn--green' : ''}`}>
+            <button type="submit" disabled={isSubmitting} className={`shows-notify-btn glass-btn glass-btn--green zoom-content justify-center`}>
               <span>{isSubmitting ? 'SENDING…' : 'NOTIFY ME'}</span>
             </button>
           </form>
