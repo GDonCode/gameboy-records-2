@@ -1,59 +1,66 @@
 // lib/rewards.ts
-// PLACEHOLDER reward tiers for the account "Reward Pass".
-// Points are displayed from users.points_balance and awarded server-side through
-// lib/points.ts (award_points SQL function + points_transactions ledger).
-// Redemption is not built yet. Tune the later tiers once merch prices and the
-// checkout earn rate are final.
+// The Club Points rewards catalogue. Points are spendable: a member's balance is what they've earned minus
+// what they've redeemed (see lib/redemptions.ts).
+//
+// Only rewards marked `live` can be redeemed. Everything else shows as "Coming soon" and is refused by the
+// server, so nothing is offered that the label can't deliver yet. To launch one, set `status: 'live'` (and
+// for anything that isn't a coupon, be ready to fulfil it by hand: redemptions show up as "pending" in the
+// reward_redemptions table until you mark them fulfilled).
+//
+// Costs assume POINTS_PER_DOLLAR (lib/club.ts) = 10, so a $5 coupon at 750 points is about 6.7% back.
 
-export interface RewardTier {
-  level: number;
-  points: number;
+export type RewardCategory = 'discounts' | 'music' | 'merch' | 'experiences';
+
+export type RewardIcon = 'tag' | 'shipping' | 'sticker' | 'track' | 'tee' | 'ticket' | 'early' | 'credit' | 'poster' | 'chat';
+
+/** How a redemption is delivered. `coupon` issues a one-use WooCommerce code; `manual` is handled by hand. */
+export type RewardKind =
+  | { type: 'coupon'; amountOff: number }
+  | { type: 'coupon'; freeShipping: true }
+  | { type: 'manual' };
+
+export interface Reward {
+  id: string;
   name: string;
   description: string;
-  icon: 'sticker' | 'shipping' | 'discount' | 'track' | 'tee' | 'ticket';
+  category: RewardCategory;
+  cost: number;
+  icon: RewardIcon;
+  status: 'live' | 'soon';
+  kind: RewardKind;
+  /** How many times one member can redeem it. Omit for no limit. */
+  limitPerMember?: number;
 }
 
-export const REWARD_TIERS: RewardTier[] = [
-  { level: 1, points: 50, name: 'Sticker Pack', description: 'Gameboy Records sticker sheet', icon: 'sticker' },
-  { level: 2, points: 150, name: 'Free Shipping', description: 'On your next merch order', icon: 'shipping' },
-  { level: 3, points: 300, name: '$5 Off Merch', description: 'One-time discount code', icon: 'discount' },
-  { level: 4, points: 600, name: 'Exclusive Track', description: 'Unreleased song download', icon: 'track' },
-  { level: 5, points: 1200, name: 'Limited Tee', description: 'Members-only drop', icon: 'tee' },
-  { level: 6, points: 2500, name: 'VIP Show Pass', description: 'Priority entry at a live show', icon: 'ticket' },
+export const REWARD_CATEGORIES: { id: RewardCategory; label: string }[] = [
+  { id: 'discounts', label: 'Discounts' },
+  { id: 'music', label: 'Music' },
+  { id: 'merch', label: 'Merch' },
+  { id: 'experiences', label: 'Experiences' },
 ];
 
-export interface RewardProgress {
-  points: number;
-  unlockedCount: number;
-  nextTier: RewardTier | null;
-  pointsToNext: number;
-  /** 0–100: how far the pass bar is filled, with tiers evenly spaced like a battle pass. */
-  fillPercent: number;
+export const REWARDS: Reward[] = [
+  // Discounts: coupons only, no inventory needed.
+  { id: 'off-5', name: '$5 Off Merch', description: 'One-use code for your next order', category: 'discounts', cost: 750, icon: 'tag', status: 'live', kind: { type: 'coupon', amountOff: 5 } },
+  { id: 'free-shipping', name: 'Free Shipping', description: 'One-use code, any merch order', category: 'discounts', cost: 600, icon: 'shipping', status: 'live', kind: { type: 'coupon', freeShipping: true } },
+  { id: 'off-10', name: '$10 Off Merch', description: 'One-use code for your next order', category: 'discounts', cost: 1500, icon: 'tag', status: 'live', kind: { type: 'coupon', amountOff: 10 } },
+  { id: 'off-25', name: '$25 Off Merch', description: 'One-use code for your next order', category: 'discounts', cost: 3500, icon: 'tag', status: 'live', kind: { type: 'coupon', amountOff: 25 } },
+
+  // Everything below needs something made or arranged first. Flip to 'live' when it's ready.
+  { id: 'wallpapers', name: 'Wallpaper Pack', description: 'Phone and desktop art', category: 'music', cost: 200, icon: 'poster', status: 'soon', kind: { type: 'manual' }, limitPerMember: 1 },
+  { id: 'exclusive-track', name: 'Exclusive Track', description: 'Unreleased song download', category: 'music', cost: 800, icon: 'track', status: 'soon', kind: { type: 'manual' }, limitPerMember: 1 },
+  { id: 'early-listen', name: 'Early Listen', description: 'Hear the next single before release', category: 'music', cost: 500, icon: 'early', status: 'soon', kind: { type: 'manual' } },
+  { id: 'sticker-pack', name: 'Sticker Pack', description: 'Gameboy Records sticker sheet', category: 'merch', cost: 500, icon: 'sticker', status: 'soon', kind: { type: 'manual' } },
+  { id: 'early-drop', name: 'Early Drop Access', description: 'Shop a new drop before it opens', category: 'merch', cost: 1000, icon: 'early', status: 'soon', kind: { type: 'manual' } },
+  { id: 'limited-tee', name: 'Limited Tee', description: 'Members-only drop', category: 'merch', cost: 6000, icon: 'tee', status: 'soon', kind: { type: 'manual' } },
+  { id: 'shoutout', name: 'Shoutout', description: 'A name check from Alexx A-Game', category: 'experiences', cost: 3000, icon: 'chat', status: 'soon', kind: { type: 'manual' } },
+  { id: 'vip-show', name: 'VIP Show Pass', description: 'Priority entry at a live show', category: 'experiences', cost: 8000, icon: 'ticket', status: 'soon', kind: { type: 'manual' } },
+];
+
+export function getReward(id: string): Reward | undefined {
+  return REWARDS.find((r) => r.id === id);
 }
 
-export function getRewardProgress(rawPoints: number | null | undefined, tiers: RewardTier[] = REWARD_TIERS): RewardProgress {
-  const points = Math.max(0, Math.floor(rawPoints ?? 0));
-  const count = tiers.length;
-  const unlockedCount = tiers.filter((t) => points >= t.points).length;
-  const nextTier = tiers[unlockedCount] ?? null;
-  const pointsToNext = nextTier ? nextTier.points - points : 0;
-
-  // Each tier node sits at the centre of an equal-width column.
-  // Tier k (0-based) is at (k + 0.5) / count along the bar.
-  let position: number;
-  if (count === 0) {
-    position = 0;
-  } else if (unlockedCount === 0) {
-    position = (points / tiers[0].points) * 0.5;
-  } else if (unlockedCount >= count) {
-    position = count;
-  } else {
-    const prev = tiers[unlockedCount - 1].points;
-    const next = tiers[unlockedCount].points;
-    position = unlockedCount - 0.5 + (points - prev) / (next - prev);
-  }
-
-  const fillPercent = count === 0 ? 0 : Math.min(100, Math.max(0, (position / count) * 100));
-
-  return { points, unlockedCount, nextTier, pointsToNext, fillPercent };
+export function liveRewards(): Reward[] {
+  return REWARDS.filter((r) => r.status === 'live');
 }

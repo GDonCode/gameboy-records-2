@@ -7,7 +7,7 @@ or a **Hostinger VPS**. Shared hosting that only serves static files can't run i
 ## 1. Before the first deploy
 
 1. **Supabase:** run every file in `supabase/migrations/` (oldest first) in the Supabase SQL editor.
-   The newest, `20261104_orders.sql`, adds the `orders` table used by My orders and Club Points for purchases.
+   `20261104_orders.sql` adds the `orders` table used by My orders and Club Points for purchases. The newest, `20261206_reward_redemptions.sql`, adds spendable rewards (the redemptions table and the `redeem_reward` function).
 2. **WooCommerce + Tapstitch:**
    - In WordPress, install WooCommerce and connect Tapstitch to the store (Tapstitch → Stores → WooCommerce).
      Publish your products from Tapstitch; they appear in WooCommerce with a **Size** attribute and variations.

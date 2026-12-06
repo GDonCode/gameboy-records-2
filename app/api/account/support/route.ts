@@ -6,6 +6,7 @@ import { randomInt } from 'crypto';
 import { getMemberId } from '@/lib/account-session';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { sendSupportConfirmation, sendSupportRequestToStaff } from '@/lib/mailer';
+import { getSpendableBalance } from '@/lib/redemptions';
 import { getSupportRequests } from '@/lib/support-requests';
 import { MAX_OPEN_REQUESTS, MAX_REQUESTS_PER_DAY, topicLabel, validateSupportRequest } from '@/lib/support';
 
@@ -73,7 +74,7 @@ export async function POST(request: Request) {
     id: userId,
     email: user.email,
     name: user.display_name,
-    points: user.points_balance ?? 0,
+    points: await getSpendableBalance(userId),
     memberSince: new Date(user.created_at).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
   };
 

@@ -106,9 +106,14 @@ export interface QuestStatus {
   actionLabel: string;
 }
 
-export interface RewardClaim {
-  level: number;
-  status: 'claimed' | 'fulfilled';
+export interface Redemption {
+  id: string;
+  reward_id: string;
+  reward_name: string;
+  cost: number;
+  status: 'pending' | 'fulfilled';
+  code: string | null;
+  created_at: string;
 }
 
 

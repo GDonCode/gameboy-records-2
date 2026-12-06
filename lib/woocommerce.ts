@@ -106,6 +106,23 @@ export function createOrder(body: Record<string, unknown>): Promise<WooOrder> {
   return rest<WooOrder>('/orders', { method: 'POST', body: JSON.stringify(body) });
 }
 
+/** One-use coupon locked to a member's email, valid for 90 days. Used for Club Points rewards. */
+export function createCoupon(input: { code: string; email: string; amountOff?: number; freeShipping?: boolean }): Promise<{ id: number; code: string }> {
+  return rest('/coupons', {
+    method: 'POST',
+    body: JSON.stringify({
+      code: input.code,
+      discount_type: 'fixed_cart',
+      amount: String(input.amountOff ?? 0),
+      free_shipping: !!input.freeShipping,
+      usage_limit: 1,
+      usage_limit_per_user: 1,
+      email_restrictions: [input.email],
+      date_expires_gmt: new Date(Date.now() + 90 * 86_400_000).toISOString().slice(0, 19),
+    }),
+  });
+}
+
 export function getOrder(id: number): Promise<WooOrder> {
   return rest<WooOrder>(`/orders/${id}`);
 }

@@ -19,7 +19,7 @@ import {
   type SupportRequest,
   type Order,
   type QuestStatus,
-  type RewardClaim,
+  type Redemption,
 } from '@/components/account/types';
 
 interface AccountClientProps {
@@ -29,12 +29,12 @@ interface AccountClientProps {
   security: SecurityInfo;
   supportRequests: SupportRequest[];
   quests: QuestStatus[];
-  claims: RewardClaim[];
+  redemptions: Redemption[];
   initialTab: AccountTab | null;
   signOutAction: () => Promise<void>;
 }
 
-export default function AccountClient({ user, orders, addresses, security, supportRequests, quests, claims, initialTab, signOutAction }: AccountClientProps) {
+export default function AccountClient({ user, orders, addresses, security, supportRequests, quests, redemptions, initialTab, signOutAction }: AccountClientProps) {
   const [tab, setTab] = useState<AccountTab>(initialTab ?? 'home');
   const mainRef = useRef<HTMLElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -61,7 +61,7 @@ export default function AccountClient({ user, orders, addresses, security, suppo
   function renderTab() {
     switch (tab) {
       case 'home':
-        return <HomeTab user={user} memberSince={memberSince} quests={quests} claims={claims} onSelectTab={selectTab} />;
+        return <HomeTab user={user} memberSince={memberSince} quests={quests} redemptions={redemptions} onSelectTab={selectTab} />;
       case 'personal':
         return <PersonalInfoTab user={user} memberSince={memberSince} addresses={addresses} />;
       case 'orders':

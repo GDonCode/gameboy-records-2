@@ -3,7 +3,7 @@
 import Icon, { type IconName } from '@/components/icons';
 import Button from '@/components/ui/Button';
 import { POINTS_PER_DOLLAR, SIGNUP_BONUS_POINTS } from '@/lib/club';
-import { REWARD_TIERS } from '@/lib/rewards';
+import { liveRewards } from '@/lib/rewards';
 import { CLUB_NAME, POINTS_NAME } from '@/lib/site';
 
 const WAYS: { icon: IconName; title: string; text: string }[] = [
@@ -13,7 +13,7 @@ const WAYS: { icon: IconName; title: string; text: string }[] = [
 ];
 
 export default function ClubPointsInfo({ signedIn, balance }: { signedIn: boolean; balance?: number | null }) {
-  const highlights = REWARD_TIERS.slice(0, 4);
+  const highlights = liveRewards().slice(0, 4);
   return (
     <section aria-labelledby="club-points-title" className="paper-ink text-paper border-t-4 border-paper section-y">
       <div className="container-site grid gap-12 lg:grid-cols-12">
@@ -61,13 +61,13 @@ export default function ClubPointsInfo({ signedIn, balance }: { signedIn: boolea
             <h3 className="eyebrow text-mist m-0 mb-4">Rewards</h3>
             <ul className="list-none p-0 m-0 divide-y divide-line-inv border-y border-line-inv">
               {highlights.map((t) => (
-                <li key={t.level} className="flex items-center justify-between gap-4 py-4">
+                <li key={t.id} className="flex items-center justify-between gap-4 py-4">
                   <span>
                     <span className="block text-[0.95rem]">{t.name}</span>
                     <span className="block text-[0.8rem] text-mist">{t.description}</span>
                   </span>
                   <span className="text-[0.85rem] font-semibold text-gold-light whitespace-nowrap">
-                    {t.points.toLocaleString('en-US')} pts
+                    {t.cost.toLocaleString('en-US')} pts
                   </span>
                 </li>
               ))}

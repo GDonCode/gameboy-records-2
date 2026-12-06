@@ -1,5 +1,6 @@
 // app/shop/page.tsx — Shop (product grid with a filter sidebar, inside the site frame)
 import type { Metadata } from 'next';
+import { getSpendableBalance } from '@/lib/redemptions';
 import { auth } from '@/auth';
 import PageShell from '@/components/PageShell';
 import PageTitle from '@/components/PageTitle';
@@ -7,7 +8,6 @@ import ProductGrid from '@/components/shop/ProductGrid';
 import ClubPointsInfo from '@/components/shop/ClubPointsInfo';
 import JsonLd from '@/components/JsonLd';
 import { getCatalog } from '@/lib/catalog';
-import { supabaseAdmin } from '@/lib/supabase-admin';
 import Button from '@/components/ui/Button';
 import { ARTIST, OG_IMAGE, SHOP_OPEN, SITE_URL } from '@/lib/site';
 import { WELCOME_DISCOUNT_PERCENT } from '@/lib/club';
@@ -25,8 +25,7 @@ async function memberBalance(): Promise<{ signedIn: boolean; balance: number | n
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId || (session.user as { role?: string }).role !== 'user') return { signedIn: false, balance: null };
-  const { data } = await supabaseAdmin.from('users').select('points_balance').eq('id', userId).maybeSingle();
-  return { signedIn: true, balance: data?.points_balance ?? 0 };
+  return { signedIn: true, balance: await getSpendableBalance(userId) };
 }
 
 function ComingSoon() {

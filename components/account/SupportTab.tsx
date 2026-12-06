@@ -44,8 +44,8 @@ function HelpTopics({ onSelectTab }: { onSelectTab: (tab: AccountTab) => void })
       a: <>You get 40 Club Points for joining the Playaz Club. Earn more by completing quests on your {go('home', 'account Home')}, like adding a profile photo, joining the newsletter, and daily quests such as streaming A-Game&apos;s song of the day. Daily quests reset at midnight, Jamaica time.</>,
     },
     {
-      q: 'How do I claim a reward?',
-      a: <>When your Club Points reach a tier on the Reward Pass ({go('home', 'account Home')}), tap CLAIM on it and we&apos;ll be in touch about delivery. It&apos;s marked DELIVERED once it&apos;s on its way to you.</>,
+      q: 'How do I redeem a reward?',
+      a: <>Open the Rewards section on your {go('home', 'account Home')} and tap REDEEM on any reward you have enough Club Points for. The points are taken off your balance. Discount rewards give you a one-use code right away, shown under Your redeemed rewards. Rewards marked Coming soon aren&apos;t available yet.</>,
     },
     {
       q: 'Where can I see my orders?',

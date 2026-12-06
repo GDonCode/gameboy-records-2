@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { auth, signOut } from '@/auth';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { getQuestStatus } from '@/lib/quests';
-import { getRewardClaims } from '@/lib/claims';
+import { getRedemptions, getSpendableBalance } from '@/lib/redemptions';
 import Header from '@/components/Header';
 import type { Metadata } from 'next';
 import { getAddresses } from '@/lib/addresses';
@@ -42,14 +42,17 @@ export default async function AccountPage({
   const { password_hash, ...rest } = row;
   const user: AccountUser = { ...rest, has_password: !!password_hash };
 
-  const [orders, quests, claims, addresses, security, supportRequests] = await Promise.all([
+  const [orders, quests, redemptions, spendable, addresses, security, supportRequests] = await Promise.all([
     getOrders(session.user.id),
     getQuestStatus(session.user.id),
-    getRewardClaims(session.user.id),
+    getRedemptions(session.user.id),
+    getSpendableBalance(session.user.id),
     getAddresses(session.user.id),
     getSecurityInfo(session.user.id, user.has_password),
     getSupportRequests(session.user.id),
   ]);
+  // Club Points shown to the member are what they can spend: earned minus redeemed.
+  user.points_balance = spendable;
   const { tab } = await searchParams;
   const initialTab = isAccountTab(tab) ? tab : null;
 
@@ -68,7 +71,7 @@ export default async function AccountPage({
         security={security}
         supportRequests={supportRequests}
         quests={quests}
-        claims={claims}
+        redemptions={redemptions}
         initialTab={initialTab}
         signOutAction={handleSignOut}
       />
