@@ -126,8 +126,16 @@ function CartBadge({ count, className = '' }: { count: number; className?: strin
   );
 }
 
+// The header drops in once, on the first load (desktop only, see `.header-intro` in globals.css). Every page renders
+// its own Header, so this remembers that it has played and in-site navigation doesn't replay it.
+let introPlayed = false;
+
 // ── Header ────────────────────────────────────────────────────────────────────
 export default function Header() {
+  const [intro] = useState(() => !introPlayed);
+  useEffect(() => {
+    introPlayed = true;
+  }, []);
   const pathname = usePathname();
   // One header style site-wide. Only Home floats it over the hero film; elsewhere it stays in the page flow.
   const overlay = true;
@@ -271,7 +279,7 @@ export default function Header() {
           onHome ? 'fixed inset-x-0 top-0 z-40 text-[#0B0A07]' : 'sticky top-0 z-40 flex-shrink-0 text-[#0B0A07]'
         } transition-transform duration-300 ease-in-out lg:translate-y-0 ${
           hidden && !menuOpen ? '-translate-y-full' : 'translate-y-0'
-        }`}
+        } ${intro ? 'header-intro' : ''}`}
       >
         {/* Once the page scrolls, a thin band of green frosted glass runs the full width behind the logo, nav and Sign in + Cart */}
         <div
