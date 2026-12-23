@@ -60,7 +60,7 @@ export default async function AccountPage({
 
   return (
     <div className="flex flex-col h-dvh overflow-hidden">
-      <Header />
+      <Header folder />
       <AccountClient
         user={user}
         orders={orders}

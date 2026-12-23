@@ -79,7 +79,7 @@ export default function PrivacyPage() {
 
       <LegalSection title="Your choices and rights">
         <p>
-          You can view and edit your name, email, addresses and password in your account, and sign out of other devices from the Login &amp; security tab. You can ask us to access, correct, export or delete the personal information we hold about you, or to close your account, by emailing <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Depending on where you live, you may also have the right to object to or restrict some uses and to complain to your local data protection authority. We may need to keep some order records where the law requires it.
+          You can view and edit your name, email, addresses and password in your account, and sign out of other devices from the Security tab. You can ask us to access, correct, export or delete the personal information we hold about you, or to close your account, by emailing <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Depending on where you live, you may also have the right to object to or restrict some uses and to complain to your local data protection authority. We may need to keep some order records where the law requires it.
         </p>
       </LegalSection>
 

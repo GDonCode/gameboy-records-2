@@ -3,8 +3,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { LogOut } from 'lucide-react';
-import AccountSidebar from '@/components/AccountSidebar';
-import AccountBottomNav from '@/components/account/AccountBottomNav';
+import AccountTabs from '@/components/account/AccountTabs';
 import HomeTab from '@/components/account/HomeTab';
 import OrdersTab from '@/components/account/OrdersTab';
 import SecurityTab from '@/components/account/SecurityTab';
@@ -37,7 +36,6 @@ interface AccountClientProps {
 export default function AccountClient({ user, orders, addresses, security, supportRequests, quests, claims, initialTab, signOutAction }: AccountClientProps) {
   const [tab, setTab] = useState<AccountTab>(initialTab ?? 'home');
   const mainRef = useRef<HTMLElement>(null);
-  const scrollRef = useRef<HTMLDivElement>(null);
 
   const memberSince = new Date(user.created_at).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
@@ -55,7 +53,6 @@ export default function AccountClient({ user, orders, addresses, security, suppo
     setTab(next);
     window.history.pushState(null, '', `${window.location.pathname}?tab=${next}`);
     mainRef.current?.scrollTo({ top: 0 });
-    scrollRef.current?.scrollTo({ top: 0 });
   }
 
   function renderTab() {
@@ -73,30 +70,30 @@ export default function AccountClient({ user, orders, addresses, security, suppo
     }
   }
 
+  const logOut = (className: string, tone: string) => (
+    <form action={signOutAction} className={className}>
+      <button type="submit" className={`inline-flex cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-[0.8rem] font-semibold uppercase tracking-[0.1em] hover:underline ${tone}`}>
+        <LogOut className="h-4 w-4" aria-hidden="true" />
+        Log out
+      </button>
+    </form>
+  );
+
   return (
-    <div className="flex-1 min-h-0 flex flex-col">
-      <div ref={scrollRef} className="paper-ink flex-1 min-h-0 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden">
-        <AccountSidebar activeTab={tab} onSelectTab={selectTab} signOutAction={signOutAction} className="hidden md:block" />
-
-        <main id="main" ref={mainRef} className="flex-1 md:min-h-0 md:overflow-y-auto px-5 md:px-10 pt-8 pb-12 md:pt-10 md:pb-16">
-          <div className="max-w-[960px] mx-auto flex flex-col gap-6">
-            {/* Phones: the sidebar's Log out lives here, since the sections are in the bottom bar. */}
-            <form action={signOutAction} className="md:hidden self-end -mb-2">
-              <button
-                type="submit"
-                className="inline-flex items-center gap-2 border-0 bg-transparent p-0 text-[0.85em] tracking-[0.1em] text-[#38B26A] cursor-pointer"
-                style={{ fontFamily: "'Poppins', sans-serif" }}
-              >
-                <LogOut className="w-4 h-4" aria-hidden="true" />
-                LOG OUT
-              </button>
-            </form>
-
-            {renderTab()}
-          </div>
-        </main>
+    <div className="paper flex min-h-0 flex-1 flex-col px-2 pt-2 pb-2 md:px-8 md:pb-6">
+      {/* The folder's top edge: Log out on the left, the section tabs on the right */}
+      <div className="on-light flex shrink-0 items-end justify-between gap-4">
+        {logOut('hidden md:block pb-3', 'text-ink')}
+        <AccountTabs activeTab={tab} onSelectTab={selectTab} />
       </div>
-      <AccountBottomNav activeTab={tab} onSelectTab={selectTab} />
+
+      <main id="main" ref={mainRef} className="paper-ink text-paper min-h-0 flex-1 overflow-y-auto rounded-md rounded-tr-none border-2 border-ink px-4 pt-6 pb-12 md:px-10 md:pt-10 md:pb-16">
+        <div className="mx-auto flex max-w-[960px] flex-col gap-6">
+          {/* Phones: no room beside the tabs, so Log out sits inside the folder. */}
+          {logOut('md:hidden self-end -mb-2', 'text-green-light')}
+          {renderTab()}
+        </div>
+      </main>
     </div>
   );
 }

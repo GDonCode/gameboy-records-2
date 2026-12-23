@@ -64,7 +64,7 @@ export interface Address {
 
 export type OrderStatus = 'processing' | 'shipped' | 'delivered' | 'cancelled' | 'returned';
 
-// Finished orders live under the "Archived" view of My orders.
+// Finished orders live under the "Archived" view of Orders.
 export function isArchivedOrder(status: OrderStatus): boolean {
   return status === 'delivered' || status === 'cancelled' || status === 'returned';
 }

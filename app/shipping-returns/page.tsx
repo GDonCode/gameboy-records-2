@@ -28,7 +28,7 @@ export default function ShippingReturnsPage() {
         <ul>
           <li>We ship to the countries offered at checkout. Shipping costs and estimated delivery times are shown before you pay.</li>
           <li>Delivery times are estimates. Customs, weather and carrier delays are outside our control.</li>
-          <li>You&apos;ll see your order status and tracking link under <strong>My orders</strong> in your account once it ships. Orders from one purchase can arrive in separate parcels.</li>
+          <li>You&apos;ll see your order status and tracking link under <strong>Orders</strong> in your account once it ships. Orders from one purchase can arrive in separate parcels.</li>
           <li>Taxes, import duties and customs fees for your country may apply. They are your responsibility unless checkout says they are included.</li>
           <li>Please check your shipping address before you pay. We can&apos;t guarantee a change once production has started, and parcels returned because of a wrong or incomplete address may need to be re-shipped at your cost.</li>
         </ul>

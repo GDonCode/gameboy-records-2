@@ -87,7 +87,7 @@ export default function OrdersTab({ orders }: { orders: Order[] }) {
 
   return (
     <div className="flex flex-col gap-8">
-      <TabHeading title="My orders" subtitle="Track, manage and return your orders." />
+      <TabHeading title="Orders" subtitle="Track, manage and return your orders." />
 
       <div role="tablist" aria-label="Order status" className="inline-flex self-start gap-1 p-1 rounded-none bg-[#0B0A07]/5 border border-[#0B0A07]/15">
         {views.map((v) => {

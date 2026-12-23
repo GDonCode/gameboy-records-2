@@ -131,7 +131,9 @@ function CartBadge({ count, className = '' }: { count: number; className?: strin
 let introPlayed = false;
 
 // ── Header ────────────────────────────────────────────────────────────────────
-export default function Header() {
+/** `folder` is for the Account page: a shorter header with its green band always on, so the folder tabs can sit
+ *  right under the nav links. */
+export default function Header({ folder = false }: { folder?: boolean }) {
   const [intro] = useState(() => !introPlayed);
   useEffect(() => {
     introPlayed = true;
@@ -285,10 +287,10 @@ export default function Header() {
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute inset-x-0 top-0 h-12 border-b border-white/20 bg-[#067F3A]/50 backdrop-blur-md transition-opacity duration-300 motion-reduce:transition-none ${
-            scrolled ? 'opacity-100' : 'opacity-0'
+            scrolled || folder ? 'opacity-100' : 'opacity-0'
           }`}
         />
-        <div className={`relative flex h-[60px] gap-3 md:h-[72px] ${overlay ? 'items-start lg:gap-0' : 'items-center pl-4 pr-3 lg:gap-2 lg:px-8'}`}>
+        <div className={`relative flex gap-3 ${folder ? 'h-12' : 'h-[60px] md:h-[72px]'} ${overlay ? 'items-start lg:gap-0' : 'items-center pl-4 pr-3 lg:gap-2 lg:px-8'}`}>
           <Brand glass={overlay} />
 
           {/* ── Desktop nav ── */}

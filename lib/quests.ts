@@ -39,7 +39,7 @@ export async function getQuestStatus(userId: string): Promise<QuestStatus[]> {
     {
       id: 'profile_photo',
       title: 'Add a profile photo',
-      description: 'Upload a photo in Personal info.',
+      description: 'Upload a photo in your User tab.',
       points: PROFILE_PHOTO_POINTS,
       cadence: 'once',
       done: onceDone.has('profile_photo'),

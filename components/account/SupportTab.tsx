@@ -41,27 +41,27 @@ function HelpTopics({ onSelectTab }: { onSelectTab: (tab: AccountTab) => void })
   const topics: { q: string; a: ReactNode }[] = [
     {
       q: 'How do I earn Club Points?',
-      a: <>You get 40 Club Points for joining the Playaz Club. Earn more by completing quests on your {go('home', 'account Home')}, like adding a profile photo, joining the newsletter, and daily quests such as streaming A-Game&apos;s song of the day. Daily quests reset at midnight, Jamaica time.</>,
+      a: <>You get 40 Club Points for joining the Playaz Club. Earn more by completing quests on your {go('home', 'Rewards tab')}, like adding a profile photo, joining the newsletter, and daily quests such as streaming A-Game&apos;s song of the day. Daily quests reset at midnight, Jamaica time.</>,
     },
     {
       q: 'How do I claim a reward?',
-      a: <>When your Club Points reach a tier on the Reward Pass ({go('home', 'account Home')}), tap CLAIM on it and we&apos;ll be in touch about delivery. It&apos;s marked DELIVERED once it&apos;s on its way to you.</>,
+      a: <>When your Club Points reach a tier on the Reward Pass ({go('home', 'Rewards tab')}), tap CLAIM on it and we&apos;ll be in touch about delivery. It&apos;s marked DELIVERED once it&apos;s on its way to you.</>,
     },
     {
       q: 'Where can I see my orders?',
-      a: <>Your merch orders appear in {go('orders', 'My orders')}. Current orders are under Current; delivered, cancelled and returned orders move to Archived.</>,
+      a: <>Your merch orders appear in {go('orders', 'Orders')}. Current orders are under Current; delivered, cancelled and returned orders move to Archived.</>,
     },
     {
       q: 'How do I change my name, email or shipping address?',
-      a: <>Go to {go('personal', 'Personal info')}. Changing your email sends a code to the new address to confirm it.</>,
+      a: <>Go to {go('personal', 'User')}. Changing your email sends a code to the new address to confirm it.</>,
     },
     {
       q: 'I signed up with Google. Can I sign in with a password too?',
-      a: <>Yes. In {go('security', 'Login & security')}, choose Add password. We&apos;ll email you a code to confirm it&apos;s you first.</>,
+      a: <>Yes. In {go('security', 'Security')}, choose Add password. We&apos;ll email you a code to confirm it&apos;s you first.</>,
     },
     {
       q: 'I think someone else got into my account.',
-      a: <>In {go('security', 'Login & security')}, change your password (this signs out every other device) and check Recent security activity for anything you don&apos;t recognise. Then send us a message below so we can help.</>,
+      a: <>In {go('security', 'Security')}, change your password (this signs out every other device) and check Recent security activity for anything you don&apos;t recognise. Then send us a message below so we can help.</>,
     },
   ];
 
@@ -270,7 +270,7 @@ export default function SupportTab({
 
   return (
     <div className="flex flex-col gap-8">
-      <TabHeading title="Customer support" subtitle="Quick answers, or send us a message and we’ll reply by email." />
+      <TabHeading title="Help" subtitle="Quick answers, or send us a message and we’ll reply by email." />
 
       <HelpTopics onSelectTab={onSelectTab} />
 

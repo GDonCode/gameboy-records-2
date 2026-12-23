@@ -421,7 +421,7 @@ function ActivityPanel({ security }: { security: SecurityInfo }) {
 export default function SecurityTab({ email, security }: { email: string; security: SecurityInfo }) {
   return (
     <div className="flex flex-col gap-8">
-      <TabHeading title="Login & security" subtitle="Your password, sign-in methods and recent account activity." />
+      <TabHeading title="Security" subtitle="Your password, sign-in methods and recent account activity." />
       <SignInMethods email={email} security={security} />
       <PasswordPanel email={email} hasPassword={security.hasPassword} />
       <DevicesPanel hasPassword={security.hasPassword} />

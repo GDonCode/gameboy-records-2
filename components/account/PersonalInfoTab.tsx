@@ -16,7 +16,7 @@ export default function PersonalInfoTab({
 }) {
   return (
     <div className="flex flex-col gap-8">
-      <TabHeading title="Personal info" subtitle="Your photo, name, email and shipping addresses." />
+      <TabHeading title="User" subtitle="Your photo, name, email and shipping addresses." />
 
       <Panel className="flex flex-col gap-6">
         <AccountAvatar displayName={user.display_name} initialAvatarUrl={user.avatar_url} />
