@@ -112,7 +112,7 @@
   --tooth: 7px;
   padding: 36px 24px 34px;
   text-align: center;
-  background: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)), url('/brand/paper-texture.webp') center / cover, #fdfcf8;
+  background: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)), url('/brand/paper-texture.webp') center / cover, #FFFFFF;
   /* torn zigzag along the top and bottom */
   -webkit-mask:
     conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) 51% repeat-x,
@@ -172,7 +172,7 @@
   height: 104px;
   margin: 0;
   border-radius: 50%;
-  border: 5px solid #fbfaf6;
+  border: 5px solid #FFFFFF;
   background: var(--color-gold);
   color: var(--color-ink);
   font-size: 1rem;

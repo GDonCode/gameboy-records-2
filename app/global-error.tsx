@@ -9,7 +9,7 @@ export default function GlobalError({ error, unstable_retry }: { error: Error & 
 
   return (
     <html lang="en">
-      <body style={{ margin: 0, minHeight: '100dvh', display: 'grid', placeItems: 'center', background: '#0B0A07', color: '#F5F5F5', fontFamily: 'system-ui, sans-serif', textAlign: 'center', padding: '2rem' }}>
+      <body style={{ margin: 0, minHeight: '100dvh', display: 'grid', placeItems: 'center', background: '#0B0A07', color: '#FFFFFF', fontFamily: 'system-ui, sans-serif', textAlign: 'center', padding: '2rem' }}>
         <div>
           <h1 style={{ color: '#E2BA0A', fontSize: '2rem', margin: '0 0 1rem' }}>Something went wrong</h1>
           <p style={{ color: '#B9B6AE', margin: '0 0 1.5rem' }}>Gameboy Records hit an unexpected error. Please try again.</p>

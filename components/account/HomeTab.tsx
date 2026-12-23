@@ -47,14 +47,14 @@ function RewardPass({ points, claims }: { points: number; claims: RewardClaim[] 
               ? 'bg-[#067F3A] border-[#067F3A] text-white'
               : state === 'next'
                 ? 'bg-white border-[#067F3A] text-[#05652E] shadow-[0_0_0_4px_rgba(6,127,58,0.18)]'
-                : 'bg-[#F5F5F5] border-[#0B0A07]/20 text-[#0B0A07]/45';
+                : 'bg-white border-[#0B0A07]/20 text-[#0B0A07]/45';
 
           const cardClass =
             state === 'unlocked'
               ? 'border-[#067F3A] bg-[#E6F3EB] shadow-[4px_4px_0_#067F3A]'
               : state === 'next'
                 ? 'border-[#067F3A] bg-white shadow-[4px_4px_0_#E2BA0A]'
-                : 'border-[#0B0A07]/15 bg-[#F5F5F5]';
+                : 'border-[#0B0A07]/15 paper';
 
           return (
             <div key={tier.level} className="relative z-10 flex-1 flex flex-col items-center">
@@ -153,7 +153,7 @@ export default function HomeTab({
             subtitle={`Member since ${memberSince}`}
           />
         </div>
-        <dl className="lg:w-[300px] flex flex-col gap-4 rounded-none bg-[#F5F5F5] p-5">
+        <dl className="lg:w-[300px] flex flex-col gap-4 rounded-none paper border border-[#0B0A07]/15 p-5">
           {stats.map((s) => (
             <div key={s.label} className="flex items-center justify-between gap-4" style={BODY}>
               <dt className="text-[0.85em] text-[#0B0A07]/70">{s.label}</dt>

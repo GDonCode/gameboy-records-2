@@ -34,7 +34,7 @@ function OrderCard({ order }: { order: Order }) {
   const itemCount = order.items.reduce((n, i) => n + i.quantity, 0);
 
   return (
-    <article className="bg-[#F5F5F5] border border-[rgba(6,127,58,0.3)] rounded-none overflow-hidden" style={BODY}>
+    <article className="paper border border-[rgba(6,127,58,0.3)] rounded-none overflow-hidden" style={BODY}>
       <header className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-[rgba(6,127,58,0.2)]">
         <div className="flex flex-col">
           <span className="text-[#0B0A07]" style={MONO}>Order #{order.number}</span>
@@ -50,7 +50,7 @@ function OrderCard({ order }: { order: Order }) {
       <ul className="flex flex-col divide-y divide-[#0B0A07]/15">
         {order.items.map((item) => (
           <li key={`${item.product_id}-${item.size}`} className="flex items-center gap-4 px-5 py-3">
-            <Link href={`/shop/${item.slug}`} className="relative w-14 h-14 flex-shrink-0 rounded-none overflow-hidden bg-[#EAEAEA]">
+            <Link href={`/shop/${item.slug}`} className="relative w-14 h-14 flex-shrink-0 rounded-none overflow-hidden bg-white">
               {item.image && <Image src={item.image} alt={item.name} fill className="object-cover" />}
             </Link>
             <div className="flex flex-col min-w-0 flex-1">

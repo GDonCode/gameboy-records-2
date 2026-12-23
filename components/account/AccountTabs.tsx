@@ -7,7 +7,7 @@ import type { AccountTab } from '@/components/account/types';
 
 /** Shape and lettering shared with the Log out tab. */
 export const TAB_BASE =
-  'block w-full cursor-pointer border-0 px-0.5 text-[0.6rem] font-semibold uppercase whitespace-nowrap transition-[height,background-color] duration-200 md:min-w-[128px] md:px-6 md:text-[0.85rem] md:tracking-[0.14em]';
+  'w-full cursor-pointer border-0 px-0.5 text-[0.6rem] font-semibold uppercase whitespace-nowrap transition-[height,background-color] duration-200 md:min-w-[128px] md:px-6 md:text-[0.85rem] md:tracking-[0.14em]';
 
 const TABS: { tab: AccountTab; label: string }[] = [
   { tab: 'home', label: 'Rewards' },
@@ -29,7 +29,7 @@ export default function AccountTabs({ activeTab, onSelectTab }: { activeTab: Acc
                 type="button"
                 onClick={() => onSelectTab(tab)}
                 aria-current={active ? 'page' : undefined}
-                className={`${TAB_BASE} ${active ? 'paper h-12 text-green-deep' : 'h-10 bg-[#CFCDC6] text-ink hover:h-11 hover:bg-[#DEDCD6]'}`}
+                className={`block ${TAB_BASE} ${active ? 'paper h-12 text-green-deep' : 'paper h-10 border-b-[3px] border-solid border-ink text-ink hover:h-11'}`}
               >
                 {label}
               </button>

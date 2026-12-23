@@ -2,7 +2,7 @@
 
 /* ─────────────────────────────────────────────────────────────────────────────
    GAMEBOY RECORDS — DESIGN SYSTEM
-   Palette:   green #067F3A · gold #E2BA0A · paper #F5F5F5 (light sections; "bone" is now the same) · ink #0B0A07
+   Palette:   green #067F3A · gold #E2BA0A · paper #FFFFFF with the crumpled-paper texture (light sections; "bone" is the same) · ink #0B0A07
    Type:      Poppins (self-hosted woff2) with a system-font fallback
    Spacing:   Tailwind's 4px scale. Section rhythm: 64 / 96 / 128px
    Width:     1280px content max, 16px gutter on phones, 32px tablet, 48px desktop
@@ -32,8 +32,8 @@
   --color-green-light: #38B26A;
   --color-gold: #E2BA0A;
   --color-gold-light: #E2BA0A; /* the gold already reads well on ink (11:1), so small text uses it as is */
-  --color-paper: #F5F5F5;
-  --color-bone: #F5F5F5;
+  --color-paper: #FFFFFF;
+  --color-bone: #FFFFFF;
   --color-ink: #0B0A07;
   --color-ink-2: #15130F; /* raised surface on ink */
   --color-ink-3: #1F1C17; /* inputs and hover on ink */
@@ -248,14 +248,14 @@ select.field { appearance: none; background-image: linear-gradient(45deg, transp
   --grain-dark: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch' seed='9'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .2 -.08'/></filter><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.05 .9' numOctaves='2' stitchTiles='stitch' seed='2'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .19 -.13'/></filter><rect width='100%' height='100%' filter='url(%23a)'/><rect width='100%' height='100%' filter='url(%23b)'/></svg>");
 }
 @utility paper {
-  background-color: var(--color-paper);
-  background-image: var(--grain-light);
-  background-size: 320px 320px;
+  background-color: #FFFFFF;
+  background-image: url('/brand/paper-tile.webp'); /* the texture mirrored into a seamless tile */
+  background-size: 1600px auto;
 }
 @utility paper-deep {
-  background-color: #E9E8E2;
-  background-image: var(--grain-light);
-  background-size: 320px 320px;
+  background-color: #FFFFFF;
+  background-image: url('/brand/paper-tile.webp'); /* the texture mirrored into a seamless tile */
+  background-size: 1600px auto;
 }
 @utility paper-gold {
   background-color: var(--color-gold);

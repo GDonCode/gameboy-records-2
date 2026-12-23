@@ -2,6 +2,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { LogOut } from 'lucide-react';
 import AccountTabs, { TAB_BASE } from '@/components/account/AccountTabs';
 import HomeTab from '@/components/account/HomeTab';
 import OrdersTab from '@/components/account/OrdersTab';
@@ -74,7 +75,8 @@ export default function AccountClient({ user, orders, addresses, security, suppo
       {/* The folder's top edge: the Log out tab on the left, the section tabs on the right */}
       <div className="flex shrink-0 items-end gap-[2px] md:justify-between md:gap-4">
         <form action={signOutAction} className="flex-1 md:flex-none">
-          <button type="submit" className={`${TAB_BASE} h-10 bg-[#A3322A] text-white hover:bg-[#8A2720]`}>
+          <button type="submit" className={`${TAB_BASE} flex h-10 items-center justify-center gap-1 bg-[#A3322A] text-white hover:bg-[#8A2720] md:gap-2`}>
+            <LogOut className="h-3 w-3 shrink-0 md:h-4 md:w-4" aria-hidden="true" />
             Log out
           </button>
         </form>

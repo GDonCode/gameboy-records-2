@@ -293,7 +293,7 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: Mod
           width: 100%;
           max-width: 380px;
           padding: 4px;
-          background: #F5F5F5;
+          background: #FFFFFF url('/brand/paper-texture.webp');
           border: 1px solid rgba(6,127,58,0.3);
           border-radius: 999px;
         }
@@ -327,7 +327,7 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: Mod
           position: relative;
           width: 100%;
           max-width: 380px;
-          background: #F5F5F5;
+          background: #FFFFFF url('/brand/paper-texture.webp');
           border: 1px solid rgba(6,127,58,0.2);
           border-radius: 10px;
           box-shadow: 0 14px 28px rgba(0,0,0,0.45), 0 10px 10px rgba(0,0,0,0.35);
@@ -341,7 +341,7 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: Mod
           justify-content: center;
           height: 100%;
           padding: 40px 32px;
-          background: #F5F5F5;
+          background: #FFFFFF url('/brand/paper-texture.webp');
           text-align: center;
         }
         .acct-title {
@@ -517,7 +517,7 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: Mod
             width: 200%;
             height: 100%;
             background: linear-gradient(to right, #05652E, #067F3A);
-            color: #F5F5F5;
+            color: #FFFFFF;
             transform: translateX(0);
             transition: transform 0.6s ease-in-out;
           }
@@ -544,7 +544,7 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: Mod
             font-family: 'Poppins_semibold', monospace;
             font-size: 1.6em;
             letter-spacing: 0.1em;
-            color: #F5F5F5;
+            color: #FFFFFF;
           }
           .acct-overlay-text {
             font-family: 'Poppins', monospace;
