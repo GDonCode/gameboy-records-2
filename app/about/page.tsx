@@ -117,12 +117,12 @@ export default function AboutPage() {
       </section>
 
       {/* 4 — Now */}
-      <section aria-labelledby="about-now" className="paper-ink relative isolate overflow-hidden">
+      <section aria-labelledby="about-now" className="on-light paper text-ink relative isolate overflow-hidden">
         <div className="grid lg:grid-cols-2">
-          <Portrait n={4} alt={`${ARTIST} on stage, singing into a microphone with an electric guitar`} className="aspect-[4/5] lg:aspect-auto lg:min-h-[720px]" sizes="(min-width: 1024px) 50vw, 100vw" />
+          <Portrait n={4} alt={`${ARTIST} on stage, singing into a microphone with an electric guitar`} className="aspect-[4/5] lg:order-2 lg:aspect-auto lg:min-h-[720px]" sizes="(min-width: 1024px) 50vw, 100vw" />
           <div className="flex items-center px-4 py-16 md:px-12 lg:px-16">
-            <div className="flex flex-col gap-6 max-w-[48ch] text-[1.05rem] leading-relaxed text-paper/85">
-              <h2 id="about-now" className="display m-0 text-[2rem] md:text-[2.75rem] text-paper">
+            <div className="flex flex-col gap-6 max-w-[48ch] text-[1.05rem] leading-relaxed text-stone">
+              <h2 id="about-now" className="display m-0 text-[2rem] md:text-[2.75rem] text-ink">
                 Now
               </h2>
               <p className="m-0">
@@ -140,7 +140,7 @@ export default function AboutPage() {
                   <Icon name="play" className="w-3 h-3" />
                   Hear the music
                 </Button>
-                <Button href="/shows" variant="outline" size="lg">
+                <Button href="/shows" variant="outline-dark" size="lg">
                   Shows
                 </Button>
               </div>

@@ -1,8 +1,8 @@
 // components/home/MerchFeature.tsx
-// Home page merch section: the whole section is the top of a taped-shut cardboard box, seen from straight above.
-// Like a real shipping carton, two long flaps meet at a seam across the middle under clear-brown packing tape. The call
-// to action is a till receipt laid on the centre, with a "coming soon" sticker until the shop opens. All of it is drawn
-// in CSS (MerchBox.module.css).
+// Home page merch section: the whole section is one face of a taped-up kraft paper parcel, seen straight on. Two long
+// folds overlap across the middle, the triangular end flaps fold in over them, and tape holds it shut. The call to
+// action is a till receipt laid on the centre, with a "coming soon" sticker until the shop opens. All of it is drawn in
+// CSS (MerchBox.module.css).
 import Icon from '@/components/icons';
 import Button from '@/components/ui/Button';
 import styles from '@/components/home/MerchBox.module.css';
@@ -18,20 +18,28 @@ export default function MerchFeature() {
       ];
   return (
     <section aria-labelledby="merch-title" className={`on-light text-ink ${styles.box}`}>
-      {/* The two flaps, the tape over their seam, and the slots cut into each end of it */}
-      <div className={styles.lid} aria-hidden="true">
-        <div className={`${styles.flap} ${styles.flapTop}`} />
-        <div className={`${styles.flap} ${styles.flapBottom}`} />
-        <div className={styles.tape} />
-        <div className={`${styles.slot} ${styles.slotLeft}`} />
-        <div className={`${styles.slot} ${styles.slotRight}`} />
+      {/* The wrapping: long folds, the tape along their overlap, then the end flaps, each taped at its tip */}
+      <div className={styles.wrap} aria-hidden="true">
+        <div className={`${styles.sheet} ${styles.sheetBottom}`} />
+        <div className={`${styles.fold} ${styles.foldTop}`}>
+          <div className={styles.sheet} />
+        </div>
+        <div className={`${styles.tape} ${styles.tapeSeam}`} />
+        <div className={`${styles.end} ${styles.endLeft}`}>
+          <div className={styles.sheet} />
+        </div>
+        <div className={`${styles.end} ${styles.endRight}`}>
+          <div className={styles.sheet} />
+        </div>
+        <div className={`${styles.tape} ${styles.tapeLeft}`} />
+        <div className={`${styles.tape} ${styles.tapeRight}`} />
       </div>
 
       <div className={styles.slip}>
         <div className={styles.receiptShadow}>
           <div className={styles.receipt}>
             <p className="m-0 text-[0.7rem] uppercase tracking-[0.24em]">{SITE_NAME}</p>
-            <h2 id="merch-title" className="m-0 mt-2 display text-[2.75rem] sm:text-[3.5rem]">
+            <h2 id="merch-title" className="m-0 mt-2 display text-[3.75rem] sm:text-[4.75rem]">
               Merch
             </h2>
             <dl className={styles.lines}>
@@ -45,9 +53,9 @@ export default function MerchFeature() {
             <p className="m-0 text-[0.85rem] leading-relaxed">
               {SHOP_OPEN ? 'The merch is here. Open it up.' : `Sign up and get ${WELCOME_DISCOUNT_PERCENT}% off the first drop.`}
             </p>
-            <Button href={SHOP_OPEN ? '/shop' : '/account/login?mode=register'} variant="green" size="lg" className="mt-5 w-full">
+            <Button href={SHOP_OPEN ? '/shop' : '/account/login?mode=register'} variant="green" size="lg" className={`mt-6 w-full ${styles.cta}`}>
               {SHOP_OPEN ? 'Shop merch' : `Get ${WELCOME_DISCOUNT_PERCENT}% off`}
-              <Icon name="arrow-right" className="w-3.5 h-3.5" />
+              <Icon name="arrow-right" className="w-5 h-5" />
             </Button>
             <div className={styles.barcode} aria-hidden="true" />
           </div>

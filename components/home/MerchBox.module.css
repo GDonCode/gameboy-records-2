@@ -1,9 +1,10 @@
-/* The merch section as the top of a taped-up shipping carton, seen from straight above (MerchFeature.tsx). It fills
-   the section edge to edge: two long flaps meet at a seam across the middle, as on a real regular slotted box. */
+/* The merch section as one face of a taped-up kraft paper parcel (MerchFeature.tsx), filling the section edge to
+   edge: two long folds overlapping across the middle and a triangular flap folded in from each end. */
 
 .box {
-  --tape-h: 60px;
-  --fold: 10px; /* how far in from the edge the top creases over into the sides */
+  --end: 17%; /* how far each triangular end flap reaches in */
+  --tape-h: 54px;
+  --overlap: 16px; /* how far the top fold laps over the bottom one */
   position: relative;
   isolation: isolate;
   display: grid;
@@ -13,91 +14,87 @@
   overflow: hidden;
 }
 
-.lid {
+.wrap {
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: #4a331b; /* the dark inside the box, seen only through the seam */
 }
 
-/* ── Flaps ── matte kraft with fine fibre speckle and the paper texture's soft creases. */
-.flap {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 50%;
-  background-color: #bd9970;
-  background-image: var(--grain-light), var(--grain-light);
-  background-size: 320px 320px, 190px 190px;
-}
-.flap::before {
-  content: '';
+/* ── Kraft paper ── matte, with fine fibre speckle and the paper texture's creases. */
+.sheet {
   position: absolute;
   inset: 0;
-  background: url('/brand/paper-texture.webp') center / cover;
-  mix-blend-mode: multiply;
-  opacity: 0.55;
+  background-color: var(--kraft);
+  background-image: var(--shade), var(--grain-light), url('/brand/paper-texture.webp');
+  background-size: cover, 320px 320px, cover;
+  background-blend-mode: normal, normal, multiply;
 }
-/* Light falls from the top left; each flap rounds over at its creased edges. */
-.flap::after {
-  content: '';
+.sheetBottom {
+  --kraft: #c09a70;
+  --shade: linear-gradient(to bottom, rgba(60, 35, 8, 0.2) 50%, transparent 60%, rgba(60, 35, 8, 0.18));
+}
+/* The folds that lie on top: the wrapper carries the shadow, since a clipped shape can't cast its own. */
+.fold,
+.end {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(90deg, rgba(60, 35, 8, 0.3), rgba(255, 240, 214, 0.35) var(--fold), transparent calc(var(--fold) + 12px)),
-    linear-gradient(270deg, rgba(60, 35, 8, 0.4), rgba(255, 240, 214, 0.2) var(--fold), transparent calc(var(--fold) + 12px)),
-    linear-gradient(115deg, rgba(255, 244, 222, 0.2), transparent 50%, rgba(60, 35, 8, 0.16));
 }
-/* Cut edges are never dead straight, and the two flaps don't quite meet. */
-.flapTop {
-  top: 0;
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2px), 78% calc(100% - 1px), 52% calc(100% - 2.5px), 27% calc(100% - 1px), 0 calc(100% - 2px));
-  box-shadow: inset 0 -2px 0 rgba(255, 236, 204, 0.55), inset 0 -9px 8px -6px rgba(60, 35, 8, 0.22);
+.foldTop {
+  filter: drop-shadow(0 3px 4px rgba(45, 25, 4, 0.45));
 }
-.flapBottom {
-  bottom: 0;
-  clip-path: polygon(0 1px, 31% 2.5px, 57% 1px, 81% 2px, 100% 1px, 100% 100%, 0 100%);
-  box-shadow: inset 0 3px 0 rgba(255, 236, 204, 0.4), inset 0 12px 10px -8px rgba(60, 35, 8, 0.3);
+.foldTop .sheet {
+  --kraft: #c7a278;
+  --shade: linear-gradient(to bottom, rgba(255, 240, 212, 0.3), transparent 30%, transparent 46%, rgba(255, 240, 212, 0.35) calc(50% + var(--overlap) - 3px), rgba(60, 35, 8, 0.15));
+  /* a hand-folded edge, not quite straight */
+  clip-path: polygon(0 0, 100% 0, 100% calc(50% + var(--overlap) - 5px), 64% calc(50% + var(--overlap)), 31% calc(50% + var(--overlap) - 2px), 0 calc(50% + var(--overlap) + 3px));
+}
+.endLeft {
+  filter: drop-shadow(5px 2px 6px rgba(45, 25, 4, 0.45));
+}
+.endRight {
+  filter: drop-shadow(-5px 2px 6px rgba(45, 25, 4, 0.45));
+}
+.endLeft .sheet {
+  --kraft: #bb946a;
+  --shade: linear-gradient(90deg, rgba(60, 35, 8, 0.2), rgba(255, 240, 212, 0.28) var(--end));
+  clip-path: polygon(0 0, var(--end) calc(50% - 5px), var(--end) calc(50% + 5px), 0 100%);
+}
+.endRight .sheet {
+  --kraft: #b18a62;
+  --shade: linear-gradient(270deg, rgba(60, 35, 8, 0.24), rgba(255, 240, 212, 0.2) var(--end));
+  clip-path: polygon(100% 0, 100% 100%, calc(100% - var(--end)) calc(50% + 5px), calc(100% - var(--end)) calc(50% - 5px));
 }
 
-/* ── Packing tape ── clear brown: the cardboard and the seam show through, with a sheen and a few trapped wrinkles. */
+/* ── Packing tape ── clear brown: the paper shows through it, with a soft sheen. */
 .tape {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(50% - var(--tape-h) / 2);
+  top: calc(50% + var(--overlap) - var(--tape-h) / 2);
   height: var(--tape-h);
   background:
-    linear-gradient(to bottom, transparent 14%, rgba(255, 250, 236, 0.3) 22%, transparent 34%, transparent 70%, rgba(255, 250, 236, 0.14) 76%, transparent 84%),
+    linear-gradient(to bottom, transparent 12%, rgba(255, 250, 236, 0.3) 22%, transparent 36%, transparent 72%, rgba(255, 250, 236, 0.14) 80%, transparent 88%),
     linear-gradient(100deg, transparent 12%, rgba(255, 248, 230, 0.2) 19%, transparent 27%, transparent 61%, rgba(255, 248, 230, 0.16) 66%, transparent 78%),
-    rgba(128, 86, 38, 0.3);
+    rgba(128, 86, 38, 0.28);
   border-block: 1px solid rgba(255, 236, 200, 0.45);
-  box-shadow: 0 1px 2px rgba(50, 28, 4, 0.35);
+  box-shadow: 0 1px 2px rgba(50, 28, 4, 0.3);
 }
-/* Where the tape turns down over the sides of the box */
-.tape::before {
-  content: '';
-  position: absolute;
-  inset: -1px 0;
-  background: linear-gradient(90deg, rgba(60, 35, 8, 0.3) var(--fold), transparent var(--fold), transparent calc(100% - var(--fold)), rgba(60, 35, 8, 0.4) calc(100% - var(--fold)));
-}
-
-/* ── Slots ── the small V notch at each end of the seam, showing the corrugated flutes. */
-.slot {
-  position: absolute;
-  top: calc(50% - 9px);
-  width: 30px;
-  height: 18px;
-  background: repeating-linear-gradient(90deg, #3a2712 0 3px, #7d5c37 3px 5px);
-}
-.slotLeft {
+.tapeSeam {
   left: 0;
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
-}
-.slotRight {
   right: 0;
-  clip-path: polygon(100% 0, 100% 100%, 0 50%);
+}
+/* A short piece holding down the tip of each end flap, stuck on by hand, so slightly askew */
+.tapeLeft,
+.tapeRight {
+  top: calc(50% - var(--tape-h) / 2);
+  width: calc(var(--end) * 0.7);
+}
+.tapeLeft {
+  left: calc(var(--end) * 0.6);
+  transform: rotate(-4deg);
+}
+.tapeRight {
+  right: calc(var(--end) * 0.6);
+  transform: rotate(3deg);
 }
 
 /* ── Receipt (the call to action) ── */
@@ -140,6 +137,14 @@
 .lines dd {
   margin: 0;
   font-weight: 700;
+}
+/* The button is second only to the title: much taller, with big lettering. */
+.receipt .cta {
+  height: 84px;
+  padding-inline: 16px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 .barcode {
   height: 36px;
@@ -216,10 +221,12 @@
 
 @media (min-width: 768px) {
   .box {
-    --tape-h: 92px;
-    --fold: 16px;
+    --end: 22%;
+    --tape-h: 84px;
+    --overlap: 28px;
   }
-  .slip { max-width: 400px; }
+  .slip { max-width: 420px; }
+  .receipt .cta { height: 96px; font-size: 1.9rem; }
   .marks { left: 8%; right: 8%; bottom: 48px; }
   .sticker {
     right: -72px;
