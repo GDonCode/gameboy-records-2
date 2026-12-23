@@ -365,6 +365,13 @@ select.field { appearance: none; background-image: linear-gradient(45deg, transp
   border: 2px solid rgba(245, 245, 245, 0.22);
   box-shadow: 6px 6px 0 var(--color-green-deep);
 }
+/* Crumpled-paper card with the green offset shadow (Trivia). */
+.panel-crumpled {
+  background: #fff url('/brand/paper-texture.webp') center / cover;
+  border: 2px solid rgba(11, 10, 7, 0.22);
+  box-shadow: 6px 6px 0 var(--color-green-deep);
+  color: var(--color-ink);
+}
 .panel-paper {
   background: #fff;
   border: 3px solid var(--color-ink);

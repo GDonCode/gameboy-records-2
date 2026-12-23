@@ -34,13 +34,15 @@ const FONT_BOLD = "'Poppins_semibold', monospace";
 const LETTERS = ['A', 'B', 'C', 'D'];
 
 /** Turns the question reader on or off. Sound effects are unaffected. */
-function ReaderToggle({ muted, onToggle }: { muted: boolean; onToggle: () => void }) {
+function ReaderToggle({ muted, onToggle, onPaper = false }: { muted: boolean; onToggle: () => void; onPaper?: boolean }) {
   return (
     <button
       type="button"
       onClick={onToggle}
       aria-pressed={muted}
-      className="inline-flex cursor-pointer items-center gap-2 border-2 border-white/30 bg-transparent px-3 py-1.5 text-xs tracking-[0.1em] text-white/80 hover:border-[#E2BA0A] hover:text-[#E2BA0A]"
+      className={`inline-flex cursor-pointer items-center gap-2 border-2 bg-transparent px-3 py-1.5 text-xs tracking-[0.1em] ${
+        onPaper ? 'border-ink/40 text-ink hover:border-green-deep hover:text-green-deep' : 'border-white/30 text-white/80 hover:border-[#E2BA0A] hover:text-[#E2BA0A]'
+      }`}
       style={{ fontFamily: FONT }}
     >
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -425,24 +427,24 @@ export default function TriviaGame() {
     const signedIn = status === 'authenticated';
     return (
       <div className={wrap}>
-        <div className="w-full panel-ink p-5 text-center">
-          <p className="text-lg leading-relaxed text-white/90" style={{ fontFamily: FONT }}>
+        <div className="w-full panel-crumpled on-light p-5 text-center">
+          <p className="text-lg leading-relaxed text-ink/85" style={{ fontFamily: FONT }}>
             {ROUND_SIZES.length} rounds, {TOTAL_QUESTIONS} questions, 10 seconds each. Every question is read aloud
             (not the answers), and the clock starts the moment the reading does. Turn your sound on, or mute the reader below.
           </p>
-          <ul className="mx-auto mt-4 max-w-[420px] list-none p-0 text-left text-base leading-8 text-white/75" style={{ fontFamily: FONT }}>
+          <ul className="mx-auto mt-4 max-w-[420px] list-none p-0 text-left text-base leading-8 text-ink/85" style={{ fontFamily: FONT }}>
             <li>Rounds 1 &amp; 2: six questions each</li>
             <li>Round 3: three visual questions</li>
             <li>Faster correct answers score more (up to {MAX_GAME_SCORE} total)</li>
           </ul>
           <div className="mt-4 flex justify-center">
-            <ReaderToggle muted={readerMuted} onToggle={toggleReader} />
+            <ReaderToggle muted={readerMuted} onToggle={toggleReader} onPaper />
           </div>
           <div className="mt-5">
-            {status === 'loading' && <span className="text-sm text-white/60">Loading…</span>}
+            {status === 'loading' && <span className="text-sm text-ink/75">Loading…</span>}
             {status === 'unauthenticated' && (
               <div className="flex flex-col items-center gap-3">
-                <p className="text-base text-white/80" style={{ fontFamily: FONT }}>Sign in to play and join the leaderboard.</p>
+                <p className="text-base text-ink/85" style={{ fontFamily: FONT }}>Sign in to play and join the leaderboard.</p>
                 <Link href="/account/login" className="glass-btn glass-btn--green" style={{ ...primaryButton, textDecoration: 'none' }}>SIGN IN</Link>
               </div>
             )}
@@ -467,15 +469,15 @@ export default function TriviaGame() {
   if (phase === 'roundIntro') {
     return (
       <div className={wrap}>
-        <div className="w-full panel-ink p-8 text-center">
-          <h2 className="text-2xl tracking-[0.2em] text-[#38B26A]" style={{ fontFamily: FONT_BOLD }}>
+        <div className="w-full panel-crumpled on-light p-8 text-center">
+          <h2 className="text-2xl tracking-[0.2em] text-green-deep" style={{ fontFamily: FONT_BOLD }}>
             {ROUND_TITLES[upcomingRound]}
           </h2>
-          <p className="mt-2 text-sm text-white/70" style={{ fontFamily: FONT }}>
+          <p className="mt-2 text-sm text-ink/85" style={{ fontFamily: FONT }}>
             {ROUND_SIZES[upcomingRound]} questions · 10 seconds each
           </p>
           {upcomingRound > 0 && (
-            <p className="mt-2 text-sm text-white/70" style={{ fontFamily: FONT }}>Score so far: {score}</p>
+            <p className="mt-2 text-sm text-ink/85" style={{ fontFamily: FONT }}>Score so far: {score}</p>
           )}
           <button type="button" onClick={startRound} className="glass-btn glass-btn--green mt-6" style={primaryButton}>
             {upcomingRound === 0 ? 'GO' : 'START ROUND'}
@@ -509,10 +511,10 @@ export default function TriviaGame() {
   if (phase === 'final') {
     return (
       <div className={wrap}>
-        <div className="w-full panel-ink p-6 text-center">
-          <h2 className="text-sm tracking-[0.25em] text-[#38B26A]" style={{ fontFamily: FONT_BOLD }}>FINAL SCORE</h2>
-          <p className="mt-2 text-5xl text-[#FEFEFA]" style={{ fontFamily: FONT_BOLD }}>{score}</p>
-          <p className="mt-1 text-sm text-white/70" style={{ fontFamily: FONT }}>
+        <div className="w-full panel-crumpled on-light p-6 text-center">
+          <h2 className="text-sm tracking-[0.25em] text-green-deep" style={{ fontFamily: FONT_BOLD }}>FINAL SCORE</h2>
+          <p className="mt-2 text-5xl text-ink" style={{ fontFamily: FONT_BOLD }}>{score}</p>
+          <p className="mt-1 text-sm text-ink/85" style={{ fontFamily: FONT }}>
             {correctCount} of {TOTAL_QUESTIONS} correct
           </p>
           <button type="button" onClick={startGame} className="glass-btn glass-btn--green mt-5" style={primaryButton}>PLAY AGAIN</button>
@@ -550,7 +552,7 @@ export default function TriviaGame() {
         </div>
       </div>
 
-      <div className="w-full panel-ink p-5">
+      <div className="w-full panel-crumpled on-light p-5">
         {question.image && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -560,13 +562,13 @@ export default function TriviaGame() {
             style={{ aspectRatio: '16 / 9' }}
           />
         )}
-        <p className="text-center text-base leading-snug text-[#FEFEFA]" style={{ fontFamily: FONT_BOLD }}>
+        <p className="text-center text-base leading-snug text-ink" style={{ fontFamily: FONT_BOLD }}>
           {question.prompt}
         </p>
         {inFeedback && (
           <p
             className="mt-3 text-center text-sm"
-            style={{ fontFamily: FONT_BOLD, color: result.correct ? '#38B26A' : '#F0A39C' }}
+            style={{ fontFamily: FONT_BOLD, color: result.correct ? 'var(--color-green-deep)' : '#B3261E' }}
           >
             {result.timedOut || chosen.length === 0
               ? 'TIME’S UP'
