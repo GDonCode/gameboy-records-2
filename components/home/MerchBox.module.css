@@ -1,16 +1,14 @@
-/* The taped-up merch box (MerchFeature.tsx): a lid seen slightly from above over a flat front face. */
+/* The merch section as the lid of a taped-up box, seen from straight above (MerchFeature.tsx): it fills the section
+   edge to edge, two flaps meeting under the tape. */
 
 .box {
-  --lid-h: 56px;
-  --tape-w: 64px;
+  --tape-h: 64px;
   position: relative;
-  max-width: 940px;
-  margin-inline: auto;
-  filter: drop-shadow(0 26px 22px rgba(11, 10, 7, 0.28));
-}
-
-/* Kraft cardboard: fine speckle and fibres (the site's dark grain) over brown, with faint corrugation ridges. */
-.cardboard {
+  display: grid;
+  grid-template-rows: 1fr var(--tape-h) 1fr;
+  min-height: 100svh;
+  overflow: hidden;
+  /* Kraft cardboard: the site's paper grain over brown, with faint corrugation ridges. */
   background-color: #c2945c;
   background-image:
     var(--grain-light),
@@ -18,79 +16,54 @@
   background-size: 320px 320px, auto;
 }
 
-/* ── Lid ── */
-.lid {
-  position: relative;
-  height: var(--lid-h);
-}
-.lidFace {
-  position: absolute;
-  inset: 0;
-  background-color: #d4a971;
-  clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
-}
-/* The seam between the flaps, peeking out either side of the tape */
-.lidFace::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc(50% - 1px);
-  width: 2px;
-  background: rgba(60, 35, 8, 0.55);
-}
-
-/* ── Front ── */
-.front {
+/* ── Flaps ── */
+.flap {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 24px;
-  padding: 112px 16px 24px;
-  border-top: 3px solid #e6c492; /* the lit top edge */
-  box-shadow:
-    inset 0 -18px 30px -18px rgba(60, 35, 8, 0.55),
-    inset 18px 0 30px -22px rgba(60, 35, 8, 0.5),
-    inset -18px 0 30px -22px rgba(60, 35, 8, 0.5);
+  padding: 48px 16px;
+}
+/* Each flap bows very slightly: lit toward its hinge, shaded at the seam. */
+.flapTop {
+  padding-top: calc(var(--header-h) + 40px);
+  background: linear-gradient(to bottom, rgba(255, 236, 200, 0.22), transparent 45%, transparent 78%, rgba(60, 35, 8, 0.18));
+}
+.flapBottom {
+  background: linear-gradient(to bottom, rgba(255, 236, 200, 0.28), transparent 30%, transparent 70%, rgba(60, 35, 8, 0.2));
 }
 
-/* ── Tape ── */
+/* ── Tape, over the seam ── */
 .tape {
-  position: absolute;
-  left: calc(50% - var(--tape-w) / 2);
-  width: var(--tape-w);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
   background-color: rgba(5, 101, 46, 0.95);
   /* gloss running along the strip */
-  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0) 8%, rgba(255, 255, 255, 0.2) 24%, rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.18));
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0) 8%, rgba(255, 255, 255, 0.2) 24%, rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.18));
+  box-shadow: 0 2px 4px rgba(11, 10, 7, 0.3);
+}
+/* The crease of the seam, felt through the tape */
+.tape::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.22);
 }
 .tape span {
-  position: absolute;
-  top: 0;
-  bottom: 12px;
-  left: 50%;
-  text-align: center;
-  writing-mode: vertical-rl;
-  transform: translateX(-50%);
   white-space: nowrap;
   color: var(--color-gold);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-}
-.tapeLid {
-  top: 0;
-  bottom: 0;
-}
-.tapeLid span { bottom: 0; }
-.tapeFront {
-  top: -3px;
-  height: 92px;
-  box-shadow: 0 2px 3px rgba(11, 10, 7, 0.25);
-  /* torn end */
-  clip-path: polygon(0 0, 100% 0, 100% 93%, 88% 100%, 74% 92%, 60% 99%, 46% 91%, 30% 100%, 16% 93%, 0 98%);
 }
 
 /* ── Printing on the cardboard ── */
@@ -105,6 +78,7 @@
 }
 .marks {
   display: flex;
+  max-width: 940px;
   width: 100%;
   align-items: flex-end;
   justify-content: space-between;
@@ -154,8 +128,8 @@
 /* ── Coming soon sticker ── */
 .sticker {
   position: absolute;
-  top: -40px;
-  right: -6px;
+  right: 16px;
+  bottom: 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -184,18 +158,14 @@
 }
 
 @media (min-width: 768px) {
-  .box {
-    --lid-h: 84px;
-    --tape-w: 96px;
-  }
-  .front {
-    gap: 32px;
-    padding: 128px 40px 32px;
-  }
+  .box { --tape-h: 96px; }
+  .tape span { font-size: 0.9rem; }
+  .flap { padding-inline: 40px; }
   .label { padding: 36px 40px 28px; }
   .sticker {
-    top: 40px;
-    right: 48px;
+    right: 10%;
+    bottom: auto;
+    top: 45%;
     width: 148px;
     height: 148px;
     font-size: 1.5rem;
