@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from '@/components/icons';
 import Button from '@/components/ui/Button';
-import { MEDIA_BASE, SHOP_OPEN } from '@/lib/site';
+import { MEDIA_BASE } from '@/lib/site';
 
 // A soft shadow under the text so it stays readable over bright frames of the film.
 const TEXT_SHADOW = { textShadow: '0 2px 12px rgba(11,10,7,0.75), 0 1px 3px rgba(11,10,7,0.6)' };
@@ -66,8 +66,8 @@ export default function Hero() {
             <span className="mt-2 block text-[0.75rem] sm:text-[0.85rem] lg:text-[0.95rem] font-semibold tracking-[0.22em] text-gold">by ALEXX A-GAME</span>
           </h1>
           <div className="mt-6 flex flex-col sm:flex-row sm:justify-center gap-3 sm:gap-4">
-            <Button href="/shop" variant="green" size="lg">
-              {SHOP_OPEN ? 'Shop the collection' : 'Merch coming soon'}
+            <Button href="/about" variant="green" size="lg">
+              About A-Game
               <Icon name="arrow-right" className="w-3.5 h-3.5" />
             </Button>
             <Button href="/shows" variant="light" size="lg">
