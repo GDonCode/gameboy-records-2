@@ -5,6 +5,10 @@
 
 import type { AccountTab } from '@/components/account/types';
 
+/** Shape and lettering shared with the Log out tab. */
+export const TAB_BASE =
+  'block w-full cursor-pointer border-0 px-0.5 text-[0.6rem] font-semibold uppercase whitespace-nowrap transition-[height,background-color] duration-200 md:min-w-[128px] md:px-6 md:text-[0.85rem] md:tracking-[0.14em]';
+
 const TABS: { tab: AccountTab; label: string }[] = [
   { tab: 'home', label: 'Rewards' },
   { tab: 'orders', label: 'Orders' },
@@ -15,7 +19,7 @@ const TABS: { tab: AccountTab; label: string }[] = [
 
 export default function AccountTabs({ activeTab, onSelectTab }: { activeTab: AccountTab; onSelectTab: (tab: AccountTab) => void }) {
   return (
-    <nav aria-label="Account sections" className="min-w-0 flex-1 md:flex-none">
+    <nav aria-label="Account sections" className="min-w-0 flex-[5] md:flex-none">
       <ul className="m-0 flex list-none items-end gap-[3px] p-0">
         {TABS.map(({ tab, label }) => {
           const active = tab === activeTab;
@@ -25,9 +29,7 @@ export default function AccountTabs({ activeTab, onSelectTab }: { activeTab: Acc
                 type="button"
                 onClick={() => onSelectTab(tab)}
                 aria-current={active ? 'page' : undefined}
-                className={`block w-full cursor-pointer rounded-t-[10px] border-2 border-b-0 border-ink px-1 text-[0.7rem] font-semibold uppercase tracking-[0.04em] transition-[height,background-color] duration-200 md:min-w-[128px] md:px-6 md:text-[0.85rem] md:tracking-[0.14em] ${
-                  active ? 'paper-ink h-12 text-gold' : 'h-10 bg-white text-ink hover:h-11 hover:bg-[#E9E8E2]'
-                }`}
+                className={`${TAB_BASE} ${active ? 'paper h-12 text-green-deep' : 'h-10 bg-[#CFCDC6] text-ink hover:h-11 hover:bg-[#DEDCD6]'}`}
               >
                 {label}
               </button>

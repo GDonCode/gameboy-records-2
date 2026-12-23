@@ -2,8 +2,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { LogOut } from 'lucide-react';
-import AccountTabs from '@/components/account/AccountTabs';
+import AccountTabs, { TAB_BASE } from '@/components/account/AccountTabs';
 import HomeTab from '@/components/account/HomeTab';
 import OrdersTab from '@/components/account/OrdersTab';
 import SecurityTab from '@/components/account/SecurityTab';
@@ -70,29 +69,20 @@ export default function AccountClient({ user, orders, addresses, security, suppo
     }
   }
 
-  const logOut = (className: string, tone: string) => (
-    <form action={signOutAction} className={className}>
-      <button type="submit" className={`inline-flex cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-[0.8rem] font-semibold uppercase tracking-[0.1em] hover:underline ${tone}`}>
-        <LogOut className="h-4 w-4" aria-hidden="true" />
-        Log out
-      </button>
-    </form>
-  );
-
   return (
-    <div className="paper flex min-h-0 flex-1 flex-col px-2 pt-2 pb-2 md:px-8 md:pb-6">
-      {/* The folder's top edge: Log out on the left, the section tabs on the right */}
-      <div className="on-light flex shrink-0 items-end justify-between gap-4">
-        {logOut('hidden md:block pb-3', 'text-ink')}
+    <div className="account-folder paper-ink flex min-h-0 flex-1 flex-col px-2 pt-2 pb-2 md:px-8 md:pb-6">
+      {/* The folder's top edge: the Log out tab on the left, the section tabs on the right */}
+      <div className="flex shrink-0 items-end gap-[2px] md:justify-between md:gap-4">
+        <form action={signOutAction} className="flex-1 md:flex-none">
+          <button type="submit" className={`${TAB_BASE} h-10 bg-[#A3322A] text-white hover:bg-[#8A2720]`}>
+            Log out
+          </button>
+        </form>
         <AccountTabs activeTab={tab} onSelectTab={selectTab} />
       </div>
 
-      <main id="main" ref={mainRef} className="paper-ink text-paper min-h-0 flex-1 overflow-y-auto rounded-md rounded-tr-none border-2 border-ink px-4 pt-6 pb-12 md:px-10 md:pt-10 md:pb-16">
-        <div className="mx-auto flex max-w-[960px] flex-col gap-6">
-          {/* Phones: no room beside the tabs, so Log out sits inside the folder. */}
-          {logOut('md:hidden self-end -mb-2', 'text-green-light')}
-          {renderTab()}
-        </div>
+      <main id="main" ref={mainRef} className="on-light paper text-ink min-h-0 flex-1 overflow-y-auto px-4 pt-6 pb-12 md:px-10 md:pt-10 md:pb-16">
+        <div className="mx-auto flex max-w-[960px] flex-col gap-6">{renderTab()}</div>
       </main>
     </div>
   );

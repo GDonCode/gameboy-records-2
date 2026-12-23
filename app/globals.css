@@ -175,6 +175,10 @@ body {
   to { opacity: 1; transform: none; }
 }
 
+/* The Account folder is all square edges, whatever the pieces inside it ask for. */
+.account-folder,
+.account-folder * { border-radius: 0 !important; }
+
 @keyframes cart-pop { 0% { transform: scale(0.8); } 55% { transform: scale(1.18); } 100% { transform: scale(1); } }
 
 @layer components {

@@ -1,8 +1,8 @@
 // components/account/Panel.tsx
 import type { ReactNode } from 'react';
 
-/** `tone="light"` is for a heading that sits inside a white Panel; the default sits on the black page. */
-export function TabHeading({ eyebrow, title, subtitle, tone = 'dark' }: { eyebrow?: string; title: string; subtitle?: string; tone?: 'dark' | 'light' }) {
+/** `tone="dark"` is for a heading on a black surface; the default sits on the white folder or a white Panel. */
+export function TabHeading({ eyebrow, title, subtitle, tone = 'light' }: { eyebrow?: string; title: string; subtitle?: string; tone?: 'dark' | 'light' }) {
   const light = tone === 'light';
   return (
     <div className="flex flex-col gap-2">
@@ -31,7 +31,7 @@ export function TabHeading({ eyebrow, title, subtitle, tone = 'dark' }: { eyebro
 
 export function Panel({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <section className={`bg-white text-[#0B0A07] border-2 border-white shadow-[6px_6px_0_#05652E] p-6 md:p-8 ${className}`}>
+    <section className={`bg-white text-[#0B0A07] border-2 border-[#0B0A07]/15 shadow-[6px_6px_0_#05652E] p-6 md:p-8 ${className}`}>
       {children}
     </section>
   );

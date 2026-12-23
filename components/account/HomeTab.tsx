@@ -168,8 +168,8 @@ export default function HomeTab({
       {/* Welcome offer */}
       {!SHOP_OPEN && (
       <div className="flex items-center gap-3 rounded-none border border-[#067F3A] bg-[#067F3A]/20 px-4 py-3" role="status">
-        <Gift className="w-5 h-5 shrink-0 text-green-light" />
-        <span className="text-[0.9em] text-paper" style={BODY}>
+        <Gift className="w-5 h-5 shrink-0 text-[#05652E]" />
+        <span className="text-[0.9em] text-[#0B0A07]" style={BODY}>
           {WELCOME_DISCOUNT_PERCENT}% off your first order in the first merch drop is reserved for you. It&apos;s applied at checkout, no code needed.
         </span>
       </div>

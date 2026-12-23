@@ -100,7 +100,7 @@ export default function OrdersTab({ orders }: { orders: Order[] }) {
               aria-selected={active}
               onClick={() => setView(v.value)}
               className={`flex items-center gap-2 px-4 py-2 rounded-none text-[0.85em] tracking-[0.08em] uppercase cursor-pointer transition-colors ${
-                active ? 'bg-[#067F3A] text-white' : 'text-white/70 hover:bg-white/5 hover:text-white'
+                active ? 'bg-[#067F3A] text-white' : 'text-[#0B0A07]/70 hover:bg-[#0B0A07]/5 hover:text-[#0B0A07]'
               }`}
               style={MONO}
             >
