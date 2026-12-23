@@ -47,8 +47,8 @@ function Timeline({ year, onSelect }: { year: number; onSelect: (year: number) =
   const pctOf = (y: number) => ((y - TIMELINE_START) / span) * 100;
   const ease = 'duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none';
   return (
-    <nav aria-label="Jump to a year" className="relative z-10 mx-auto w-full max-w-[920px] shrink-0 px-[clamp(22px,4vw,44px)]">
-      <div className="relative mb-[clamp(16px,3vh,26px)] h-6">
+    <nav aria-label="Jump to a year" className="relative z-10 mx-auto w-full max-w-[920px] shrink-0 px-[clamp(22px,4vw,44px)] pt-[clamp(10px,2vh,20px)]">
+      <div className="relative mb-4 h-6">
         <div className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-green-light/25" />
         <div
           className={`absolute left-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-green-light/60 transition-[width] ${ease}`}
@@ -106,7 +106,7 @@ function Details({ release, index, total }: { release: Release; index: number; t
       <p className="m-0 text-[clamp(0.68rem,1.7vh,0.95rem)] uppercase tracking-[0.22em] line-clamp-2" style={{ color: '#4dff91', textShadow: '0 0 16px rgba(77,255,145,0.45)' }}>
         {release.credit}
       </p>
-      <ul className="list-none p-0 m-0 mt-[clamp(0px,0.6vh,6px)] flex flex-wrap items-center justify-center gap-2.5">
+      <ul className="list-none p-0 m-0 mt-[clamp(4px,1.4vh,14px)] flex flex-wrap items-center justify-center gap-2.5">
         {playId && (
           <li className="basis-full flex justify-center md:basis-auto">
             <button
@@ -279,7 +279,8 @@ export default function RecordCrate({ releases, embedded = false }: { releases: 
       const h = stage.clientHeight;
       const w = stage.clientWidth;
       // The front record is lifted and brought forward, so it needs a little headroom.
-      const size = desktop ? Math.min(h * 0.84, w * 0.215, 480) : Math.min(h * 0.74, w * 0.82, 340);
+      // (On phones the Home crate runs sideways too: there the front record gets most of the width.)
+      const size = !desktop ? Math.min(h * 0.74, w * 0.82, 340) : w < 768 ? Math.min(h * 0.8, w * 0.6, 340) : Math.min(h * 0.8, w * 0.24, 480);
       const value = `${Math.max(120, Math.floor(size))}px`;
       if (value === last) return;
       last = value;
@@ -470,7 +471,7 @@ export default function RecordCrate({ releases, embedded = false }: { releases: 
       ref={crateRef}
       data-axis={desktop ? 'x' : 'y'}
       data-embedded={embedded || undefined}
-      className={`crate relative paper-ink overflow-hidden flex flex-col ${embedded ? 'h-[100svh] pt-(--header-h)' : 'h-[calc(100svh-var(--header-h))]'}`}
+      className={`crate relative paper-ink overflow-hidden flex flex-col ${embedded ? 'h-[100svh] pt-12' : 'h-[calc(100svh-var(--header-h))]'}`}
     >
       <style>{`
         .crate { --crate-btn: clamp(36px, 5.4vh, 48px); --sleeve: clamp(220px, 44svh, 320px); --slot: calc(var(--sleeve) * 1); }
@@ -518,7 +519,7 @@ export default function RecordCrate({ releases, embedded = false }: { releases: 
         .crate .dsp-btn { height: var(--crate-btn); padding: 0 18px; }
         /* The details keep one fixed height whatever the song, so the records never resize as you flip. */
         .crate-details { height: clamp(150px, 27vh, 250px); }
-        @media (max-width: 767px) { .crate-details { height: clamp(214px, 35svh, 272px); padding-top: 30px; } .crate .dsp-btn { padding: 0 14px; } }
+        @media (max-width: 767px) { .crate-details { height: clamp(214px, 35svh, 272px); } .crate .dsp-btn { padding: 0 14px; } }
         .crate-sleeve:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 6px; }
         @media (prefers-reduced-motion: reduce) { .crate-disc { transition: none; } }
       `}</style>
@@ -532,11 +533,12 @@ export default function RecordCrate({ releases, embedded = false }: { releases: 
         <h1 className="sr-only">Alexx A-Game discography</h1>
       )}
 
-      {/* The records and the details form one group, centred in the space below the header. */}
-      <div className="flex min-h-0 flex-1 flex-col justify-center">
+      {/* The year line sits just under the header (48px of it covers the Home section); the records and the details
+          share the rest of the screen, centred as one group. */}
       {current && <Timeline year={current.year} onSelect={jumpToYear} />}
+      <div className="flex min-h-0 flex-1 flex-col justify-center gap-[clamp(14px,4vh,48px)] py-[clamp(12px,3vh,40px)]">
       {/* The crate */}
-      <div ref={stageRef} className="relative min-h-0 flex-1 max-h-[calc(var(--sleeve)*1.3)] mt-[clamp(12px,3.5vh,44px)] md:mt-[clamp(20px,5vh,56px)]">
+      <div ref={stageRef} className="relative min-h-0 flex-1">
         <div
           ref={scrollerRef}
           tabIndex={0}
@@ -599,7 +601,7 @@ export default function RecordCrate({ releases, embedded = false }: { releases: 
       </div>
 
       {/* The record in front */}
-      <div className="crate-details relative z-20 shrink-0 px-5 pb-[clamp(10px,2.4vh,32px)] flex flex-col justify-center overflow-hidden">
+      <div className="crate-details relative z-20 shrink-0 px-5 flex flex-col justify-center overflow-hidden">
         {current && <Details release={current} index={active} total={n} />}
       </div>
       </div>

@@ -13,7 +13,7 @@ export default function MerchFeature() {
   const lines = SHOP_OPEN
     ? [['Merch drop', 'Open']]
     : [
-        ['First drop', 'Sealed'],
+        ['First drop', 'First in line'],
         ['Member discount', `${WELCOME_DISCOUNT_PERCENT}% off`],
       ];
   return (
