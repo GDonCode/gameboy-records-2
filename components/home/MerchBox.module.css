@@ -1,9 +1,9 @@
-/* The merch section as the top of a taped-up box, seen from straight above (MerchFeature.tsx): four flaps fold in to
-   the seam across the middle. It fills the section edge to edge. */
+/* The merch section as the top of a taped-up shipping carton, seen from straight above (MerchFeature.tsx). It fills
+   the section edge to edge: two long flaps meet at a seam across the middle, as on a real regular slotted box. */
 
 .box {
-  --tape-h: 64px;
-  --side: 13%; /* how far the side flaps show before the long flaps cover them */
+  --tape-h: 60px;
+  --fold: 10px; /* how far in from the edge the top creases over into the sides */
   position: relative;
   isolation: isolate;
   display: grid;
@@ -11,79 +11,93 @@
   min-height: max(100svh, 860px);
   padding: calc(var(--header-h) + 56px) 24px 150px;
   overflow: hidden;
-  background: #3b2710; /* the dark inside the box, only ever seen in the creases */
 }
 
-/* ── Flaps ── each is crumpled paper multiplied into kraft brown, cut to its fold shape. */
-.flap {
+.lid {
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-}
-.flap > div {
-  position: absolute;
-  inset: 0;
-  background-image: var(--shade), url('/brand/paper-texture.webp'), url('/brand/paper-texture.webp');
-  background-size: cover;
-  background-blend-mode: normal, multiply, multiply;
-  background-color: var(--kraft);
-  clip-path: var(--shape);
-}
-.flapLeft,
-.flapRight {
-  --kraft: #b4854e;
-}
-.flapLeft {
-  --shape: polygon(0 0, var(--side) 50%, 0 100%);
-  --shade: linear-gradient(90deg, rgba(255, 232, 190, 0.12), rgba(50, 28, 4, 0.34) var(--side));
-}
-.flapRight {
-  --shape: polygon(100% 0, 100% 100%, calc(100% - var(--side)) 50%);
-  --shade: linear-gradient(270deg, rgba(255, 232, 190, 0.12), rgba(50, 28, 4, 0.34) var(--side));
-}
-/* The long flaps lie over the side ones and cast onto them. */
-.flapTop {
-  --kraft: #d0a26a;
-  --shape: polygon(0 0, 100% 0, calc(100% - var(--side)) calc(50% - 2px), var(--side) calc(50% - 2px));
-  --shade: linear-gradient(to bottom, rgba(255, 238, 205, 0.3), transparent 22%, transparent 36%, rgba(50, 28, 4, 0.22) 50%);
-  filter: drop-shadow(0 3px 7px rgba(40, 22, 2, 0.6));
-}
-.flapBottom {
-  --kraft: #c5955d;
-  --shape: polygon(var(--side) calc(50% + 2px), calc(100% - var(--side)) calc(50% + 2px), 100% 100%, 0 100%);
-  --shade: linear-gradient(to bottom, transparent 50%, rgba(255, 238, 205, 0.3) 52%, transparent 66%, rgba(50, 28, 4, 0.2));
-  filter: drop-shadow(0 -3px 7px rgba(40, 22, 2, 0.5));
+  background: #4a331b; /* the dark inside the box, seen only through the seam */
 }
 
-/* ── Tape, over the seam ── */
+/* ── Flaps ── matte kraft with fine fibre speckle and the paper texture's soft creases. */
+.flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background-color: #bd9970;
+  background-image: var(--grain-light), var(--grain-light);
+  background-size: 320px 320px, 190px 190px;
+}
+.flap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/brand/paper-texture.webp') center / cover;
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+}
+/* Light falls from the top left; each flap rounds over at its creased edges. */
+.flap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(60, 35, 8, 0.3), rgba(255, 240, 214, 0.35) var(--fold), transparent calc(var(--fold) + 12px)),
+    linear-gradient(270deg, rgba(60, 35, 8, 0.4), rgba(255, 240, 214, 0.2) var(--fold), transparent calc(var(--fold) + 12px)),
+    linear-gradient(115deg, rgba(255, 244, 222, 0.2), transparent 50%, rgba(60, 35, 8, 0.16));
+}
+/* Cut edges are never dead straight, and the two flaps don't quite meet. */
+.flapTop {
+  top: 0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2px), 78% calc(100% - 1px), 52% calc(100% - 2.5px), 27% calc(100% - 1px), 0 calc(100% - 2px));
+  box-shadow: inset 0 -2px 0 rgba(255, 236, 204, 0.55), inset 0 -9px 8px -6px rgba(60, 35, 8, 0.22);
+}
+.flapBottom {
+  bottom: 0;
+  clip-path: polygon(0 1px, 31% 2.5px, 57% 1px, 81% 2px, 100% 1px, 100% 100%, 0 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 236, 204, 0.4), inset 0 12px 10px -8px rgba(60, 35, 8, 0.3);
+}
+
+/* ── Packing tape ── clear brown: the cardboard and the seam show through, with a sheen and a few trapped wrinkles. */
 .tape {
   position: absolute;
-  z-index: -1;
   left: 0;
   right: 0;
   top: calc(50% - var(--tape-h) / 2);
   height: var(--tape-h);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background-color: rgba(5, 101, 46, 0.93);
-  /* gloss along the strip, and the paper's creases showing through it */
-  background-image:
-    linear-gradient(to bottom, rgba(255, 255, 255, 0) 8%, rgba(255, 255, 255, 0.2) 24%, rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.18)),
-    url('/brand/paper-texture.webp');
-  background-size: 100% 100%, cover;
-  background-blend-mode: normal, multiply;
-  box-shadow: 0 2px 5px rgba(11, 10, 7, 0.35);
+  background:
+    linear-gradient(to bottom, transparent 14%, rgba(255, 250, 236, 0.3) 22%, transparent 34%, transparent 70%, rgba(255, 250, 236, 0.14) 76%, transparent 84%),
+    linear-gradient(100deg, transparent 12%, rgba(255, 248, 230, 0.2) 19%, transparent 27%, transparent 61%, rgba(255, 248, 230, 0.16) 66%, transparent 78%),
+    rgba(128, 86, 38, 0.3);
+  border-block: 1px solid rgba(255, 236, 200, 0.45);
+  box-shadow: 0 1px 2px rgba(50, 28, 4, 0.35);
 }
-.tape span {
-  white-space: nowrap;
-  color: var(--color-gold);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
+/* Where the tape turns down over the sides of the box */
+.tape::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0;
+  background: linear-gradient(90deg, rgba(60, 35, 8, 0.3) var(--fold), transparent var(--fold), transparent calc(100% - var(--fold)), rgba(60, 35, 8, 0.4) calc(100% - var(--fold)));
+}
+
+/* ── Slots ── the small V notch at each end of the seam, showing the corrugated flutes. */
+.slot {
+  position: absolute;
+  top: calc(50% - 9px);
+  width: 30px;
+  height: 18px;
+  background: repeating-linear-gradient(90deg, #3a2712 0 3px, #7d5c37 3px 5px);
+}
+.slotLeft {
+  left: 0;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.slotRight {
+  right: 0;
+  clip-path: polygon(100% 0, 100% 100%, 0 50%);
 }
 
 /* ── Receipt (the call to action) ── */
@@ -101,7 +115,6 @@
   --tooth: 7px;
   padding: 36px 24px 34px;
   text-align: center;
-  font-family: ui-monospace, 'Cascadia Mono', 'Courier New', monospace;
   background: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)), url('/brand/paper-texture.webp') center / cover, #fdfcf8;
   /* torn zigzag along the top and bottom */
   -webkit-mask:
@@ -203,10 +216,9 @@
 
 @media (min-width: 768px) {
   .box {
-    --tape-h: 96px;
-    --side: 18%;
+    --tape-h: 92px;
+    --fold: 16px;
   }
-  .tape span { font-size: 0.9rem; }
   .slip { max-width: 400px; }
   .marks { left: 8%; right: 8%; bottom: 48px; }
   .sticker {

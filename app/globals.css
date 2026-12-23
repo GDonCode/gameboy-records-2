@@ -168,7 +168,7 @@ body {
 
 /* The header drops in shortly after the first load. Desktop only, and not for reduced motion. */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .header-intro { animation: header-in 700ms var(--ease-quiet) 600ms backwards; }
+  .header-intro { animation: header-in 700ms var(--ease-quiet) 750ms backwards; }
 }
 @keyframes header-in {
   from { opacity: 0; transform: translateY(-100%); }

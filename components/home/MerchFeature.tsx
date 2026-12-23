@@ -1,17 +1,13 @@
 // components/home/MerchFeature.tsx
 // Home page merch section: the whole section is the top of a taped-shut cardboard box, seen from straight above.
-// The four flaps fold in to a taped seam across the middle, and the call to action is a till receipt laid on the
-// centre, with a "coming soon" sticker until the shop opens. All of it is drawn in CSS (MerchBox.module.css).
+// Like a real shipping carton, two long flaps meet at a seam across the middle under clear-brown packing tape. The call
+// to action is a till receipt laid on the centre, with a "coming soon" sticker until the shop opens. All of it is drawn
+// in CSS (MerchBox.module.css).
 import Icon from '@/components/icons';
 import Button from '@/components/ui/Button';
 import styles from '@/components/home/MerchBox.module.css';
 import { SHOP_OPEN, SITE_NAME } from '@/lib/site';
 import { WELCOME_DISCOUNT_PERCENT } from '@/lib/club';
-
-const TAPE_TEXT = Array.from({ length: 12 }, () => SITE_NAME).join(' ★ ');
-
-// Side flaps first: the two long flaps fold down over them.
-const FLAPS = ['flapLeft', 'flapRight', 'flapTop', 'flapBottom'] as const;
 
 export default function MerchFeature() {
   const lines = SHOP_OPEN
@@ -22,15 +18,13 @@ export default function MerchFeature() {
       ];
   return (
     <section aria-labelledby="merch-title" className={`on-light text-ink ${styles.box}`}>
-      {FLAPS.map((flap) => (
-        <div key={flap} className={`${styles.flap} ${styles[flap]}`} aria-hidden="true">
-          <div />
-        </div>
-      ))}
-
-      {/* The tape over the seam where the box would open */}
-      <div className={styles.tape} aria-hidden="true">
-        <span>{TAPE_TEXT}</span>
+      {/* The two flaps, the tape over their seam, and the slots cut into each end of it */}
+      <div className={styles.lid} aria-hidden="true">
+        <div className={`${styles.flap} ${styles.flapTop}`} />
+        <div className={`${styles.flap} ${styles.flapBottom}`} />
+        <div className={styles.tape} />
+        <div className={`${styles.slot} ${styles.slotLeft}`} />
+        <div className={`${styles.slot} ${styles.slotRight}`} />
       </div>
 
       <div className={styles.slip}>
@@ -74,7 +68,7 @@ export default function MerchFeature() {
           </svg>
           This side up
         </span>
-        <span className={styles.fragile}>Handle with care</span>
+        <span className={styles.fragile}>Handle with bravery</span>
       </div>
     </section>
   );
